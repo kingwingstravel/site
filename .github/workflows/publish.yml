@@ -1,0 +1,15 @@
+# Каждый раз, когда меняется файл в ветке main, сайт обновляется сам (копия уходит в ветку gh-pages, которую показывает GitHub Pages).
+name: Publish site
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: git push --force origin HEAD:gh-pages
