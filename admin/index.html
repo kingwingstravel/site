@@ -94,12 +94,11 @@ ol{margin:6px 0 0;padding-left:22px;line-height:1.7}
     <h2>Сначала вставьте ключ</h2>
     <p class="lead">Ключ нужен один раз на этом телефоне или компьютере. Без него пульт только показывает, но не сохраняет.</p>
     <ol>
-      <li>Откройте <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">страницу создания ключа в GitHub</a>.</li>
-      <li>Token name: <b>Пульт сайта</b>. Expiration: <b>No expiration</b>.</li>
-      <li>Repository access: <b>Only select repositories</b> → выберите <b>site</b>.</li>
-      <li>Permissions → Repository permissions → <b>Contents: Read and write</b>.</li>
-      <li>Нажмите <b>Generate token</b>, скопируйте ключ и вставьте сюда.</li>
+      <li>Откройте <a href="https://github.com/settings/personal-access-tokens/new?name=KW+site+panel&amp;description=King+Wings+B2C+site+control+panel&amp;target_name=kingwingstravel&amp;expires_in=none&amp;contents=write" target="_blank" rel="noopener">готовую страницу ключа в GitHub</a>. Название, срок и права там уже заполнены.</li>
+      <li>В блоке Repository access выберите <b>Only select repositories</b> и отметьте <b>site</b>.</li>
+      <li>Внизу нажмите <b>Generate token</b>, скопируйте ключ и вставьте его сюда.</li>
     </ol>
+    <p class="lead" style="margin:10px 0 0">Если поля оказались пустыми, заполните сами: Token name — любое, Expiration — No expiration, Permissions → Contents — Read and write.</p>
     <div class="one" style="margin-top:14px"><label for="keyIn">Ключ GitHub</label><input class="t" id="keyIn" type="password" autocomplete="off" placeholder="github_pat_…"></div>
     <div class="acts"><button class="btn main" id="keySave">Сохранить ключ</button></div>
   </section>
