@@ -53,6 +53,16 @@ input.n.ch,input.t.ch{border-color:var(--gold);background:#fffaf0}
 input.n.err,input.t.err{border-color:var(--bad);background:var(--badbg)}
 input.t{width:100%;font:500 17px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:13px 12px;border:1px solid var(--line);border-radius:10px}
 h3{font-size:16px;margin:16px 0 2px}
+details{border-top:1px solid var(--line);padding:4px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:700;font-size:17px;padding:12px 0;min-height:44px;list-style-position:inside}
+textarea.t{width:100%;font:500 17px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:12px;border:1px solid var(--line);border-radius:10px;resize:vertical;min-height:96px;color:var(--ink)}
+textarea.t.ch{border-color:var(--gold);background:#fffaf0}textarea.t.err{border-color:var(--bad);background:var(--badbg)}
+.fl{display:flex;justify-content:space-between;gap:8px;font-size:15px;color:var(--soft);font-weight:600;margin:12px 0 4px}
+.cnt.long{color:var(--wait)}
+.snip{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0 4px;background:#fff;overflow:hidden}
+.snip .u{font-size:13px;color:#4d5156;overflow-wrap:anywhere}.snip .tt{font-size:19px;line-height:1.3;color:#1a0dab;margin:2px 0;overflow-wrap:anywhere}.snip .dd{font-size:14.5px;line-height:1.45;color:#4d5156;overflow-wrap:anywhere}
+.lg{display:inline-block;font-size:13px;font-weight:700;border-radius:6px;padding:2px 8px;background:#e9edf8;color:var(--navy);margin-top:14px}
 .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:6px 0 2px;max-width:560px}
 .days label{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;cursor:pointer;font-weight:600;font-size:15.5px;user-select:none}
 .days input{width:18px;height:18px;accent-color:var(--navy)}
@@ -135,8 +145,14 @@ ol{margin:6px 0 0;padding-left:22px;line-height:1.7}
   </section>
 
   <section class="card">
+    <h2>Google: заголовок и описание страниц</h2>
+    <p class="lead">Это то, что человек видит в поиске Google: синяя строка и текст под ней. Сюда пишут ключевые слова, по которым вас должны находить. Главные слова ставьте в начало. Заголовок лучше до 60 знаков, описание до 160: длиннее Google обрежет.</p>
+    <div id="seoBox"><div class="skel"></div></div>
+  </section>
+
+  <section class="card">
     <h2>Тексты и фото</h2>
-    <p class="lead">Тексты и фото через пульт не меняются: это правка самих файлов сайта. Как это сделать, написано в файле README в хранилище и в «Паспорте проекта» на Google Диске.</p>
+    <p class="lead">Остальные тексты на страницах и фото через пульт не меняются: это правка самих файлов сайта. Как это сделать, написано в файле README в хранилище и в «Паспорте проекта» на Google Диске.</p>
     <div class="acts"><a class="btn" href="https://github.com/kingwingstravel/site" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">Файлы сайта в GitHub</a><button class="btn warn" id="keyDrop" hidden>Убрать ключ с этого устройства</button></div>
   </section>
 </main>
@@ -174,23 +190,39 @@ const RX={
   seat:/const PRICE=\{1:(\d+),2:(\d+)\};/,
   depart:/const DEPART=\{1:\[([\d,]*)\],2:\[([\d,]*)\]\};/,
   from:/const FROM_PRIVATE=(\d+), FROM_SEAT=(\d+);/,
-  wa:/const WA="(\d+)";/
+  wa:/const WA="(\d+)";/,
+  title:/<title>([^<]*)<\/title>/, desc:/<meta name="description" content="([^"]*)">/,
+  ogt:/<meta property="og:title" content="[^"]*">/, ogd:/<meta property="og:description" content="[^"]*">/,
+  ms:/ms:\{t:("(?:[^"\\]|\\.)*"),d:("(?:[^"\\]|\\.)*")\}\};/
 };
+const unesc=s=>s.replace(/&quot;/g,'"').replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&amp;/g,"&");
+const attr=s=>s.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const PAGES=[["index.html","Главная","kingwingstravel.com"],["private.html","Частный тур","kingwingstravel.com › private"],["shared.html","Сборный тур","kingwingstravel.com › shared"]];
 const NOINDEX='<meta name="robots" content="noindex">\n';
 function parse(src){
   const p=RX.price.exec(src["private.html"]), d=RX.dinner.exec(src["private.html"]), s=RX.seat.exec(src["shared.html"]), dp=RX.depart.exec(src["shared.html"]), f=RX.from.exec(src["index.html"]), w=RX.wa.exec(src["index.html"]);
   if(!p||!d||!s||!dp||!f||!w) throw new Error("Пульт не нашёл в файлах сайта строки с ценами. Похоже, файлы меняли вручную. Цены нужно поправить в самих файлах.");
-  const arr=x=>x.split(",").filter(Boolean).map(Number);
+  const arr=x=>x.split(",").filter(Boolean).map(Number), seo={};
+  for(const n of FILES){const t=RX.title.exec(src[n]), ds=RX.desc.exec(src[n]), m=RX.ms.exec(src[n]);
+    if(!t||!ds||!m||!RX.ogt.test(src[n])||!RX.ogd.test(src[n])) throw new Error("Пульт не нашёл в файле "+n+" заголовок и описание для Google. Похоже, файл меняли вручную.");
+    seo[n]={en:{t:unesc(t[1]),d:unesc(ds[1])},ms:{t:JSON.parse(m[1]),d:JSON.parse(m[2])}}}
   return {price:{3:{4:arr(p[1]),5:arr(p[2]),6:arr(p[3])},4:{4:arr(p[4]),5:arr(p[5]),6:arr(p[6])}},
     dinner:{4:+d[1],5:+d[2],6:+d[3]}, seat:{1:+s[1],2:+s[2]}, depart:{1:arr(dp[1]),2:arr(dp[2])},
-    from:{priv:+f[1],seat:+f[2]}, wa:w[1], hidden:FILES.map(n=>src[n].includes('name="robots" content="noindex"'))};
+    from:{priv:+f[1],seat:+f[2]}, wa:w[1], seo, hidden:FILES.map(n=>src[n].includes('name="robots" content="noindex"'))};
 }
 const fmtWa=d=>d.length===11&&d[0]==="7"?`+7 ${d.slice(1,4)} ${d.slice(4,7)} ${d.slice(7)}`:"+"+d;
 
 /* ---------- запись настроек в текст файлов ---------- */
-function sub(text,re,to,n,what){let c=0; const out=text.replace(re,(...a)=>{c++; return typeof to==="function"?to(...a):to}); if(c!==n) throw new Error("Не могу безопасно сохранить: «"+what+"» в файле стоит не так, как ждёт пульт (нашёл "+c+", нужно "+n+"). Сайт не изменён."); return out}
+function sub(text,re,to,n,what){let c=0; const out=text.replace(re,(...a)=>{c++; return typeof to==="function"?to(...a):to}); if(n!==null&&c!==n) throw new Error("Не могу безопасно сохранить: «"+what+"» в файле стоит не так, как ждёт пульт (нашёл "+c+", нужно "+n+"). Сайт не изменён."); return out}
 function build(src,v){
   const out={...src}, L=a=>a.join(","), fp=v.price[3][4][1], fs=v.seat[1];
+  for(const n of FILES){const e=v.seo[n].en, m=v.seo[n].ms; let x=out[n];
+    x=sub(x,RX.title,()=>`<title>${attr(e.t)}</title>`,1,"заголовок для Google");
+    x=sub(x,RX.desc,()=>`<meta name="description" content="${attr(e.d)}">`,1,"описание для Google");
+    x=sub(x,RX.ogt,()=>`<meta property="og:title" content="${attr(e.t)}">`,1,"заголовок для ссылок");
+    x=sub(x,RX.ogd,()=>`<meta property="og:description" content="${attr(e.d)}">`,1,"описание для ссылок");
+    x=sub(x,RX.ms,()=>`ms:{t:${JSON.stringify(m.t)},d:${JSON.stringify(m.d)}}};`,1,"заголовок на малайском");
+    out[n]=x}
   let t=out["private.html"];
   t=sub(t,RX.price,`const PRICE={3:{4:[${L(v.price[3][4])}],5:[${L(v.price[3][5])}],6:[${L(v.price[3][6])}]},\n             4:{4:[${L(v.price[4][4])}],5:[${L(v.price[4][5])}],6:[${L(v.price[4][6])}]}};`,1,"таблица цен");
   t=sub(t,RX.dinner,`const DINNER={4:${v.dinner[4]},5:${v.dinner[5]},6:${v.dinner[6]}}`,1,"ужины");
@@ -207,12 +239,12 @@ function build(src,v){
   out["shared.html"]=t;
   t=out["index.html"];
   t=sub(t,RX.from,`const FROM_PRIVATE=${fp}, FROM_SEAT=${fs};`,1,"цены от");
-  t=sub(t,/guests from USD \d+,/g,`guests from USD ${fp},`,2,"описание для поиска");
-  t=sub(t,/Charyn from USD \d+,/g,`Charyn from USD ${fs},`,2,"описание для поиска");
+  t=sub(t,/guests from USD \d+,/g,`guests from USD ${fp},`,null,"описание для поиска");
+  t=sub(t,/Charyn from USD \d+,/g,`Charyn from USD ${fs},`,null,"описание для поиска");
   t=sub(t,/from USD \d+ per person/g,`from USD ${fp} per person`,1,"цена от на главной");
   t=sub(t,/from USD \d+ per seat/g,`from USD ${fs} per seat`,1,"цена места на главной");
-  t=sub(t,/tetamu dari USD \d+,/g,`tetamu dari USD ${fp},`,1,"описание на малайском");
-  t=sub(t,/Charyn dari USD \d+,/g,`Charyn dari USD ${fs},`,1,"описание на малайском");
+  t=sub(t,/tetamu dari USD \d+,/g,`tetamu dari USD ${fp},`,null,"описание на малайском");
+  t=sub(t,/Charyn dari USD \d+,/g,`Charyn dari USD ${fs},`,null,"описание на малайском");
   t=sub(t,RX.wa,`const WA="${v.wa}";`,1,"номер"); t=sub(t,/WhatsApp \+[\d ]*\d/g,"WhatsApp "+fmtWa(v.wa),1,"номер на странице");
   t=sub(t,/"telephone": "\+\d+"/,`"telephone": "+${v.wa}"`,1,"номер для Google");
   out["index.html"]=t;
@@ -243,16 +275,25 @@ function drawForms(){
   const days=t=>`<div class="days">${DAYS.map(([n,l])=>`<label><input type="checkbox" data-day="${t}.${n}" ${v.depart[t].includes(n)?"checked":""}>${l}</label>`).join("")}</div>`;
   $("#sharBox").innerHTML=`<div class="two"><div><label for="s1">1 день</label><input class="n" id="s1" inputmode="numeric" data-k="seat.1" value="${v.seat[1]}"></div><div><label for="s2">2 дня</label><input class="n" id="s2" inputmode="numeric" data-k="seat.2" value="${v.seat[2]}"></div></div><h3>Дни выезда, тур на 1 день</h3>${days(1)}<h3>Дни выезда, тур на 2 дня</h3>${days(2)}`;
   $("#wa").value=v.wa;
-  $$("[data-k],[data-day],#wa").forEach(i=>i.addEventListener("input",changed));
+  const fld=(n,l,k,max,big)=>{const val=v.seo[n][l][k], id=`seo.${n}.${l}.${k}`; return `<div class="fl"><label for="${id}">${k==="t"?"Заголовок":"Описание"}</label><span class="cnt" data-cnt="${id}" data-max="${max}"></span></div>${big?`<textarea class="t" id="${id}" data-seo="${id}" rows="4">${esc(val)}</textarea>`:`<input class="t" id="${id}" data-seo="${id}" value="${esc(val)}">`}`};
+  const one=(n,l,name,url)=>`<span class="lg">${name}</span>${fld(n,l,"t",60)}${fld(n,l,"d",160,true)}<div class="snip" aria-label="Как это выглядит в Google"><div class="u">${url}</div><div class="tt" data-pt="${n}.${l}"></div><div class="dd" data-pd="${n}.${l}"></div></div>`;
+  $("#seoBox").innerHTML=PAGES.map(([n,name,url],i)=>`<details ${i?"":"open"}><summary>${name}</summary>${one(n,"en","Английский",url)}${one(n,"ms","Малайский",url.replace("kingwingstravel.com",n==="index.html"?"kingwingstravel.com › index-ms":"kingwingstravel.com").replace(/› (private|shared)/,"› $1-ms"))}</details>`).join("");
+  $$("[data-k],[data-day],#wa,[data-seo]").forEach(i=>i.addEventListener("input",changed));
+  seoView();
   const hid=v.hidden.every(Boolean), live=v.hidden.every(x=>!x);
   const st=$("#pubState"); st.className="state "+(live?"live":"hidden"); st.textContent=live?"Сайт открыт для Google":hid?"Сайт скрыт от Google":"Часть страниц скрыта, часть открыта";
   $("#launch").hidden=live; $("#hide").hidden=hid; $("#after").hidden=!live;
 }
+function seoView(){$$("[data-seo]").forEach(i=>{const [,n,l,k]=/^seo\.(.+)\.(en|ms)\.(t|d)$/.exec(i.dataset.seo), c=$(`[data-cnt="${i.dataset.seo}"]`), len=i.value.trim().length, max=+c.dataset.max;
+  c.textContent=len+" из "+max+(len>max?" · Google обрежет":""); c.classList.toggle("long",len>max);
+  const cut=(s,m)=>s.length>m?s.slice(0,m).replace(/\s+\S*$/,"")+" …":s;
+  $(`[data-p${k}="${n}.${l}"]`).textContent=cut(i.value.trim(),k==="t"?62:165)})}
 function read(){
   const v=JSON.parse(JSON.stringify(CUR)); let ok=true;
   $$("[data-k]").forEach(i=>{const n=i.value.trim(), good=/^\d{1,5}$/.test(n)&&+n>0; i.classList.toggle("err",!good); if(!good){ok=false;return}
     const k=i.dataset.k.split("."); if(k[0]==="price") v.price[k[1]][k[2]][+k[3]]=+n; else v[k[0]][k[1]]=+n});
   for(const t of [1,2]){v.depart[t]=DAYS.map(d=>d[0]).filter(n=>$(`[data-day="${t}.${n}"]`).checked); if(!v.depart[t].length) ok=false}
+  $$("[data-seo]").forEach(i=>{const [,n,l,k]=/^seo\.(.+)\.(en|ms)\.(t|d)$/.exec(i.dataset.seo), val=i.value.replace(/\s+/g," ").trim(), good=val.length>=10&&val.length<=(k==="t"?150:400); i.classList.toggle("err",!good); if(good) v.seo[n][l][k]=val; else ok=false});
   const w=$("#wa").value.replace(/\D/g,""), wok=w.length>=10&&w.length<=15; $("#wa").classList.toggle("err",!wok); if(wok) v.wa=w; else ok=false;
   return {v,ok};
 }
@@ -260,8 +301,10 @@ function changed(){
   const {v,ok}=read(), same=JSON.stringify(v)===JSON.stringify(CUR);
   $$("[data-k]").forEach(i=>{const k=i.dataset.k.split("."), old=k[0]==="price"?CUR.price[k[1]][k[2]][+k[3]]:CUR[k[0]][k[1]]; i.classList.toggle("ch",String(old)!==i.value.trim()&&!i.classList.contains("err"))});
   $("#wa").classList.toggle("ch",$("#wa").value.replace(/\D/g,"")!==CUR.wa&&!$("#wa").classList.contains("err"));
+  $$("[data-seo]").forEach(i=>{const [,n,l,k]=/^seo\.(.+)\.(en|ms)\.(t|d)$/.exec(i.dataset.seo); i.classList.toggle("ch",CUR.seo[n][l][k]!==i.value.replace(/\s+/g," ").trim()&&!i.classList.contains("err"))});
+  seoView();
   $("#savebar").classList.toggle("on",!same||!ok);
-  $("#saveTxt").textContent=ok?"Есть несохранённые изменения":"Проверьте поля, выделенные красным. В каждом туре нужен хотя бы один день выезда.";
+  $("#saveTxt").textContent=ok?"Есть несохранённые изменения":"Проверьте поля, выделенные красным. Заголовок и описание не могут быть пустыми, в каждом туре нужен хотя бы один день выезда.";
   $("#save").disabled=!ok||same||busy;
 }
 async function load(){
@@ -275,7 +318,7 @@ async function act(fn,done){
   catch(e){msg(e.message||String(e),"bad")}
   busy=false; $$("button").forEach(b=>b.disabled=false); changed();
 }
-$("#save").onclick=()=>{const {v,ok}=read(); if(!ok) return; act(async()=>{const files=build(SRC,v), ch={}; FILES.forEach(n=>{if(files[n]!==SRC[n]) ch[n]=files[n]}); if(Object.keys(ch).length) await commit(ch,"Пульт: цены, дни выезда или номер WhatsApp")},"Сохранено. Сайт обновится сам через 2–3 минуты, на английском и малайском.")};
+$("#save").onclick=()=>{const {v,ok}=read(); if(!ok) return; act(async()=>{const files=build(SRC,v), ch={}; FILES.forEach(n=>{if(files[n]!==SRC[n]) ch[n]=files[n]}); if(Object.keys(ch).length) await commit(ch,"Пульт: цены, дни, номер или тексты для Google")},"Сохранено. Сайт обновится сам через 2–3 минуты, на английском и малайском.")};
 $("#cancel").onclick=()=>{drawForms(); $("#savebar").classList.remove("on"); msg("")};
 $("#launch").onclick=()=>{if(confirm("Открыть сайт для Google?\n\nПосле этого сайт начнёт появляться в поиске. Скрыть обратно можно в любой момент.")) act(async()=>commit(setHidden(SRC,false),"Пульт: сайт открыт для Google"),"Сайт открыт для Google. Изменение появится на сайте через 2–3 минуты. Ниже написано, что сделать дальше.")};
 $("#hide").onclick=()=>{if(confirm("Скрыть сайт от Google?\n\nСайт продолжит работать по ссылке, но из поиска постепенно пропадёт.")) act(async()=>commit(setHidden(SRC,true),"Пульт: сайт скрыт от Google"),"Сайт скрыт от Google. Изменение появится через 2–3 минуты.")};
