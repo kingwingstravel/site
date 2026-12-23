@@ -263,6 +263,7 @@ async function commit(files,message){
   const t=await gh("/git/trees",{method:"POST",body:{base_tree:c0.tree.sha,tree}});
   const c=await gh("/git/commits",{method:"POST",body:{message,tree:t.sha,parents:[base]}});
   await gh("/git/refs/heads/"+BRANCH,{method:"PATCH",body:{sha:c.sha}});
+  return files;
 }
 
 /* ---------- экран ---------- */
@@ -307,17 +308,19 @@ function changed(){
   $("#save").disabled=!ok||same||busy;
 }
 async function load(){
-  const got=await Promise.all(FILES.map(n=>gh("/contents/"+n+"?ref="+BRANCH,{raw:true})));
+  // читаем файлы по точному номеру последней записи, чтобы GitHub не отдал вчерашнюю копию
+  const ref=await gh("/git/ref/heads/"+BRANCH), sha=ref.object.sha;
+  const got=await Promise.all(FILES.map(n=>gh("/contents/"+n+"?ref="+sha,{raw:true})));
   SRC={}; FILES.forEach((n,i)=>SRC[n]=got[i]); CUR=parse(SRC); drawForms(); $("#savebar").classList.remove("on");
 }
 function needKey(){if(KEY) return false; $("#keyCard").hidden=false; $("#keyCard").scrollIntoView({behavior:"smooth"}); $("#keyIn").focus(); msg("Чтобы сохранять, сначала вставьте ключ.","wait"); return true}
 async function act(fn,done){
   if(busy||needKey()) return; busy=true; $$("button").forEach(b=>b.disabled=true); msg("Сохраняю…","wait");
-  try{await load(); await fn(); await load(); msg(done,"ok"); setTimeout(checks,4000)}
+  try{await load(); const saved=await fn(); if(saved) Object.assign(SRC,saved); CUR=parse(SRC); drawForms(); $("#savebar").classList.remove("on"); msg(done,"ok"); setTimeout(checks,4000)}
   catch(e){msg(e.message||String(e),"bad")}
   busy=false; $$("button").forEach(b=>b.disabled=false); changed();
 }
-$("#save").onclick=()=>{const {v,ok}=read(); if(!ok) return; act(async()=>{const files=build(SRC,v), ch={}; FILES.forEach(n=>{if(files[n]!==SRC[n]) ch[n]=files[n]}); if(Object.keys(ch).length) await commit(ch,"Пульт: цены, дни, номер или тексты для Google")},"Сохранено. Сайт обновится сам через 2–3 минуты, на английском и малайском.")};
+$("#save").onclick=()=>{const {v,ok}=read(); if(!ok) return; act(async()=>{const files=build(SRC,v), ch={}; FILES.forEach(n=>{if(files[n]!==SRC[n]) ch[n]=files[n]}); if(Object.keys(ch).length) return commit(ch,"Пульт: цены, дни, номер или тексты для Google")},"Сохранено. Сайт обновится сам через 2–3 минуты, на английском и малайском.")};
 $("#cancel").onclick=()=>{drawForms(); $("#savebar").classList.remove("on"); msg("")};
 $("#launch").onclick=()=>{if(confirm("Открыть сайт для Google?\n\nПосле этого сайт начнёт появляться в поиске. Скрыть обратно можно в любой момент.")) act(async()=>commit(setHidden(SRC,false),"Пульт: сайт открыт для Google"),"Сайт открыт для Google. Изменение появится на сайте через 2–3 минуты. Ниже написано, что сделать дальше.")};
 $("#hide").onclick=()=>{if(confirm("Скрыть сайт от Google?\n\nСайт продолжит работать по ссылке, но из поиска постепенно пропадёт.")) act(async()=>commit(setHidden(SRC,true),"Пульт: сайт скрыт от Google"),"Сайт скрыт от Google. Изменение появится через 2–3 минуты.")};
