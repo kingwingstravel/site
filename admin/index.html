@@ -82,6 +82,16 @@ textarea.t.ch{border-color:var(--gold);background:#fffaf0}textarea.t.err{border-
 .slot .btn{padding:10px 14px;min-height:44px;font-size:16px;display:inline-flex;align-items:center}
 .slot input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
 .slot label.btn:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.pair textarea.t{min-height:0;font-size:16px;padding:10px}
+.pair .lk{grid-column:1/-1;font-size:14px;color:var(--soft)}
+.pair textarea[readonly]{background:#f1f4f8;color:var(--soft)}
+.colh{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:14px;font-weight:700;color:var(--soft);padding:8px 0 4px}
+.rvc{border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0;display:grid;gap:8px}
+.rvc b{font-size:15px}
+.rvc label{font-size:14px;color:var(--soft);font-weight:600}
+.rvc .btn{justify-self:start;padding:10px 14px;min-height:44px;font-size:16px}
+@media(max-width:640px){.pair,.colh{grid-template-columns:1fr}.colh span:last-child{display:none}}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:420px}
 .two label,.one label{display:block;font-size:15px;color:var(--soft);font-weight:600;margin-bottom:4px}
 .savebar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 24px rgba(26,31,71,.1);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:none;z-index:5}
@@ -173,6 +183,19 @@ ol{margin:6px 0 0;padding-left:22px;line-height:1.7}
   </section>
 
   <section class="card">
+    <h2>Отзывы гостей</h2>
+    <p class="lead">Отзывы на главной и на странице частного тура. Помещается не больше четырёх: чтобы добавить новый, уберите один из старых. Пишите только настоящие слова гостей.</p>
+    <div id="rvBox"><div class="skel"></div></div>
+    <div class="acts"><button class="btn" type="button" id="rvAdd">Добавить отзыв</button></div>
+  </section>
+  <section class="card">
+    <h2>Тексты страниц</h2>
+    <p class="lead">Каждая фраза сайта на английском и на малайском. Найдите нужную, исправьте и нажмите «Сохранить на сайт». Фразы с ценами и номером телефона меняются в своих разделах выше, здесь они закрыты.</p>
+    <label for="txFind" class="lg" style="margin:0 0 6px">Найти фразу</label>
+    <input class="t" id="txFind" placeholder="Напишите слово из фразы, на любом языке" autocomplete="off">
+    <div id="txBox"><div class="skel"></div></div>
+  </section>
+  <section class="card">
     <h2>Фото по сезонам</h2>
     <p class="lead" id="seaLead">Робот сам меняет фото на сайте по сезону.</p>
     <div class="seas" id="seaTabs" role="group" aria-label="Сезон"></div>
@@ -180,7 +203,7 @@ ol{margin:6px 0 0;padding-left:22px;line-height:1.7}
   </section>
   <section class="card">
     <h2>Тексты и фото</h2>
-    <p class="lead">Остальные тексты на страницах и обычные (не сезонные) фото через пульт не меняются: это правка самих файлов сайта. Как это сделать, написано в файле README в хранилище и в «Паспорте проекта» на Google Диске.</p>
+    <p class="lead">Обычные (не сезонные) фото, порядок блоков и фразы со ссылками через пульт не меняются: это правка самих файлов сайта. Как это сделать, написано в файле README в хранилище и в «Паспорте проекта» на Google Диске.</p>
     <div class="acts"><a class="btn" href="https://github.com/kingwingstravel/site" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">Файлы сайта в GitHub</a><button class="btn warn" id="keyDrop" hidden>Убрать ключ с этого устройства</button></div>
   </section>
 </main>
@@ -313,6 +336,7 @@ function drawForms(){
   $("#seoBox").innerHTML=PAGES.map(([n,name,url],i)=>`<details ${i?"":"open"}><summary>${name}</summary>${one(n,"en","Английский",url)}${one(n,"ms","Малайский",url.replace("kingwingstravel.com",n==="index.html"?"kingwingstravel.com › index-ms":"kingwingstravel.com").replace(/› (private|shared)/,"› $1-ms"))}</details>`).join("");
   $$("[data-k],[data-day],#wa,[data-seo]").forEach(i=>i.addEventListener("input",changed));
   seoView();
+  drawExtra();
   const hid=v.hidden.every(Boolean), live=v.hidden.every(x=>!x);
   const st=$("#pubState"); st.className="state "+(live?"live":"hidden"); st.textContent=live?"Сайт открыт для Google":hid?"Сайт скрыт от Google":"Часть страниц скрыта, часть открыта";
   $("#launch").hidden=live; $("#hide").hidden=hid; $("#after").hidden=!live;
@@ -333,7 +357,7 @@ function read(){
   return {v,ok};
 }
 function changed(){
-  const {v,ok}=read(), same=JSON.stringify(v)===JSON.stringify(CUR);
+  const r0=read(), xx=extraRead(), v=r0.v, ok=r0.ok&&xx.ok, same=JSON.stringify(v)===JSON.stringify(CUR)&&!xx.dirty;
   $$("[data-k]").forEach(i=>{const k=i.dataset.k.split("."), old=k[0]==="price"?CUR.price[k[1]][k[2]][+k[3]]:CUR[k[0]][k[1]]; i.classList.toggle("ch",String(old)!==i.value.trim()&&!i.classList.contains("err"))});
   $("#wa").classList.toggle("ch",$("#wa").value.replace(/\D/g,"")!==CUR.wa&&!$("#wa").classList.contains("err"));
   $$("[data-seo]").forEach(i=>{const [,n,l,k]=/^seo\.(.+)\.(en|ms)\.(t|d)$/.exec(i.dataset.seo); i.classList.toggle("ch",CUR.seo[n][l][k]!==i.value.replace(/\s+/g," ").trim()&&!i.classList.contains("err"))});
@@ -341,7 +365,7 @@ function changed(){
   $("#rmr").classList.toggle("ch",String(+$("#rmr").value.trim().replace(",","."))!==CUR.rm&&!$("#rmr").classList.contains("err"));
   for(const h of [3,4]) $("#hn"+h).classList.toggle("ch",$("#hn"+h).value.replace(/\s+/g," ").trim()!==CUR.hotel[h]&&!$("#hn"+h).classList.contains("err"));
   $("#savebar").classList.toggle("on",!same||!ok);
-  $("#saveTxt").textContent=ok?"Есть несохранённые изменения":"Проверьте поля, выделенные красным. Заголовок и описание не могут быть пустыми, в каждом туре нужен хотя бы один день выезда.";
+  $("#saveTxt").textContent=ok?"Есть несохранённые изменения":"Проверьте поля, выделенные красным. Заголовок, описание, фразы и отзывы не могут быть пустыми, в каждом туре нужен хотя бы один день выезда.";
   $("#save").disabled=!ok||same||busy;
 }
 async function load(){
@@ -358,7 +382,7 @@ async function act(fn,done){
   catch(e){msg(e.message||String(e),"bad")}
   busy=false; $$("button").forEach(b=>b.disabled=false); changed();
 }
-$("#save").onclick=()=>{const {v,ok}=read(); if(!ok) return; act(async()=>{const files=build(SRC,v), ch={}; FILES.forEach(n=>{if(files[n]!==SRC[n]) ch[n]=files[n]}); if(Object.keys(ch).length) return commit(ch,"Пульт: цены, дни, отели, курс, номер или тексты для Google")},"Сохранено. Сайт обновится сам через 2–3 минуты, на английском и малайском.")};
+$("#save").onclick=()=>{const {v,ok}=read(), xx=extraRead(); if(!ok||!xx.ok) return; act(async()=>{const files=build(extraApply(SRC,xx),v), ch={}; FILES.forEach(n=>{if(files[n]!==SRC[n]) ch[n]=files[n]}); if(Object.keys(ch).length) return commit(ch,"Пульт: цены, дни, отели, курс, номер, тексты или отзывы")},"Сохранено. Сайт обновится сам через 2–3 минуты, на английском и малайском.")};
 $("#cancel").onclick=()=>{drawForms(); $("#savebar").classList.remove("on"); msg("")};
 $("#launch").onclick=()=>{if(confirm("Открыть сайт для Google?\n\nПосле этого сайт начнёт появляться в поиске. Скрыть обратно можно в любой момент.")) act(async()=>commit(setHidden(SRC,false),"Пульт: сайт открыт для Google"),"Сайт открыт для Google. Изменение появится на сайте через 2–3 минуты. Ниже написано, что сделать дальше.")};
 $("#hide").onclick=()=>{if(confirm("Скрыть сайт от Google?\n\nСайт продолжит работать по ссылке, но из поиска постепенно пропадёт.")) act(async()=>commit(setHidden(SRC,true),"Пульт: сайт скрыт от Google"),"Сайт скрыт от Google. Изменение появится через 2–3 минуты.")};
@@ -368,6 +392,70 @@ $("#keySave").onclick=async()=>{const k=$("#keyIn").value.trim(); if(!k) return;
   catch(e){KEY=""; msg(e.message,"bad")}};
 $("#keyDrop").onclick=()=>{if(!confirm("Убрать ключ с этого устройства? Пульт перестанет сохранять, пока не вставите ключ снова.")) return; KEY=""; try{localStorage.removeItem("kwSiteKey")}catch(e){} $("#keyDrop").hidden=true; $("#keyCard").hidden=false; msg("Ключ убран с этого устройства.","ok")};
 window.addEventListener("beforeunload",e=>{if($("#savebar").classList.contains("on")&&!busy){e.preventDefault(); e.returnValue=""}});
+
+/* ---------- тексты страниц и отзывы ---------- */
+const LIT=/"(?:[^"\\]|\\.)*"/g, LOCKRX=/USD \d|RM \d|WhatsApp \+|\+7 |[<>]/;
+const TXN={"index.html":"Главная страница","private.html":"Частный тур","shared.html":"Сборный тур"};
+let TX={}, RV0=[], RVW=[];
+function tparse(s){
+  const a=s.indexOf("const T={en:{"), k=a<0?-1:s.indexOf("\n},ms:{",a), j=k<0?-1:s.indexOf("\n}};",k); if(j<0) return null;
+  const lits=(from,to)=>[...s.slice(from,to).matchAll(LIT)].map(m=>({pos:from+m.index,raw:m[0]}));
+  const E=lits(a,k), M=lits(k,j); if(E.length!==M.length) return null;
+  const rng=(from,to)=>{const x=s.indexOf("rv:[",from); if(x<0||x>to) return null; const y=s.indexOf("]]",x); return y<0||y>to?null:[x,y+2]};
+  const re=rng(a,k), rm=rng(k,j), items=[], rvE=[], rvM=[];
+  for(let i=0;i<E.length;i++){let en,ms; try{en=JSON.parse(E[i].raw); ms=JSON.parse(M[i].raw)}catch(e){return null}
+    const inE=re&&E[i].pos>re[0]&&E[i].pos<re[1], inM=rm&&M[i].pos>rm[0]&&M[i].pos<rm[1]; if(inE!==inM) return null;
+    if(inE){rvE.push(en); rvM.push(ms); continue}
+    const km=/([A-Za-z]\w*):$/.exec(s.slice(Math.max(a,E[i].pos-40),E[i].pos));
+    items.push({i,en,ms,E:E[i],M:M[i],key:km?km[1]:"",lock:!en.trim()||LOCKRX.test(en)||LOCKRX.test(ms)})}
+  const rv=[]; for(let i=0;i+1<rvE.length;i+=2) rv.push({q:rvE[i],w:rvE[i+1],qm:rvM[i],wm:rvM[i+1]});
+  return {items,rv,re,rm};
+}
+const clean=t=>t.replace(/[<>]/g,"").replace(/\s+/g," ").trim();
+function drawExtra(){
+  TX={}; for(const n of FILES) TX[n]=tparse(SRC[n]);
+  const base=TX["index.html"]; RV0=base&&base.re?base.rv:[]; RVW=RV0.map(r=>({...r})); drawRv();
+  $("#txBox").innerHTML=FILES.map(n=>{const t=TX[n]; if(!t) return `<details><summary>${TXN[n]}</summary><p class="lead">Тексты этой страницы пульт прочитать не смог: похоже, файл меняли вручную. Править их нужно в самом файле.</p></details>`;
+    return `<details data-txf="${n}"><summary>${TXN[n]} · фраз: ${t.items.filter(x=>!x.lock).length}</summary><div class="colh"><span>Английский</span><span>Малайский</span></div>${t.items.filter(x=>x.en.trim()).map(x=>{const rows=Math.min(8,Math.max(1,Math.ceil(Math.max(x.en.length,x.ms.length)/34)));
+      return `<div class="pair" data-find="${esc((x.en+" "+x.ms).toLowerCase())}"><textarea class="t" rows="${rows}" aria-label="Английский" ${x.lock?"readonly":`data-tx="${n}|${x.i}|en"`}>${esc(x.en)}</textarea><textarea class="t" rows="${rows}" aria-label="Малайский" ${x.lock?"readonly":`data-tx="${n}|${x.i}|ms"`}>${esc(x.ms)}</textarea>${x.lock?'<span class="lk">Закрыто: здесь цена, номер или ссылка. Меняется в своём разделе или в файле.</span>':""}</div>`}).join("")}</details>`}).join("");
+  $$("[data-tx]").forEach(i=>i.addEventListener("input",changed)); txFind();
+}
+function txFind(){const q=$("#txFind").value.trim().toLowerCase(); $$("#txBox .pair").forEach(p=>p.hidden=!!q&&!p.dataset.find.includes(q)); if(q) $$("#txBox details").forEach(d=>d.open=!!d.querySelector(".pair:not([hidden])"))}
+$("#txFind").addEventListener("input",txFind);
+function drawRv(){
+  const f=(i,k,l,big,v)=>`<label for="rv${i}${k}">${l}</label>${big?`<textarea class="t" rows="3" id="rv${i}${k}" data-rv="${i}.${k}">${esc(v)}</textarea>`:`<input class="t" id="rv${i}${k}" data-rv="${i}.${k}" value="${esc(v)}">`}`;
+  $("#rvBox").innerHTML=RVW.length?RVW.map((r,i)=>`<div class="rvc"><b>Отзыв ${i+1}</b>${f(i,"q","Слова гостя, английский",1,r.q)}${f(i,"w","Подпись, английский",0,r.w)}${f(i,"qm","Слова гостя, малайский",1,r.qm)}${f(i,"wm","Подпись, малайский",0,r.wm)}<button class="btn warn" type="button" data-rvdel="${i}">Убрать этот отзыв</button></div>`).join(""):'<p class="lead">Отзывов нет или пульт не смог их прочитать.</p>';
+  $$("[data-rv]").forEach(i=>i.addEventListener("input",e=>{const [n,k]=e.target.dataset.rv.split("."); RVW[+n][k]=e.target.value; changed()}));
+  $("#rvAdd").disabled=RVW.length>=4||!TX["index.html"]||!TX["index.html"].re; $("#rvAdd").textContent=RVW.length>=4?"Добавить отзыв (сначала уберите один)":"Добавить отзыв";
+}
+$("#rvAdd").onclick=()=>{if(RVW.length>=4) return; RVW.push({q:"",w:"",qm:"",wm:""}); drawRv(); changed(); const el=$("#rv"+(RVW.length-1)+"q"); if(el) el.focus()};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-rvdel]"); if(!b) return; if(RVW.length<=1){msg("Нужен хотя бы один отзыв.","bad"); return} RVW.splice(+b.dataset.rvdel,1); drawRv(); changed()});
+function extraRead(){
+  const edits=[]; let ok=true;
+  $$("[data-tx]").forEach(el=>{const [n,i,l]=el.dataset.tx.split("|"), it=TX[n].items.find(x=>x.i===+i), old=it[l], val=clean(el.value), bad=!val||val.length>900;
+    const dirty=val!==clean(old); el.classList.toggle("err",bad); el.classList.toggle("ch",dirty&&!bad); if(bad) ok=false; else if(dirty) edits.push({n,i:+i,l,val,oldRaw:(l==="en"?it.E:it.M).raw,key:it.key})});
+  const rv=RVW.map(r=>({q:clean(r.q),w:clean(r.w),qm:clean(r.qm),wm:clean(r.wm)}));
+  const rvDirty=JSON.stringify(rv)!==JSON.stringify(RV0.map(r=>({q:clean(r.q),w:clean(r.w),qm:clean(r.qm),wm:clean(r.wm)})));
+  $$("[data-rv]").forEach(el=>{const [n,k]=el.dataset.rv.split("."), v=rv[+n][k], bad=v.length<2||v.length>(k[0]==="q"?240:80); el.classList.toggle("err",bad); if(bad) ok=false});
+  return {edits,rv:rvDirty?rv:null,ok,dirty:edits.length>0||rvDirty};
+}
+const reEsc=t=>t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"), hEsc=t=>t.replace(/&(?!\w+;)/g,"&amp;");
+function extraApply(src,x){
+  if(!x.dirty) return src; const out={...src};
+  for(const n of FILES){let s=out[n]; const t=tparse(s), mine=x.edits.filter(e=>e.n===n); if(!mine.length&&!(x.rv&&t&&t.re)) continue;
+    if(!t) throw new Error("Не могу безопасно сохранить тексты: файл "+n+" изменился. Обновите страницу пульта. Сайт не изменён.");
+    const ops=[];
+    for(const e of mine){const it=t.items.find(q=>q.i===e.i), lit=it&&(e.l==="en"?it.E:it.M); if(!lit||lit.raw!==e.oldRaw) throw new Error("Не могу безопасно сохранить тексты: файл "+n+" изменился с момента открытия пульта. Обновите страницу. Сайт не изменён."); ops.push([lit.pos,lit.raw.length,JSON.stringify(e.val)])}
+    if(x.rv&&t.re){const ser=(a,b)=>"rv:["+x.rv.map(r=>"["+JSON.stringify(r[a])+","+JSON.stringify(r[b])+"]").join(",\n")+"]"; ops.push([t.re[0],t.re[1]-t.re[0],ser("q","w")],[t.rm[0],t.rm[1]-t.rm[0],ser("qm","wm")])}
+    ops.sort((a,b)=>b[0]-a[0]); for(const [p,len,txt] of ops) s=s.slice(0,p)+txt+s.slice(p+len);
+    // английский текст стоит ещё и в самой разметке страницы (для поисковиков): меняем и там
+    for(const e of mine) if(e.l==="en"&&e.key){const old=JSON.parse(e.oldRaw), cut=s.indexOf("const T={en:{"); let head=s.slice(0,cut);
+      for(const o of [old,hEsc(old)]){const rx=new RegExp('(data-t="'+e.key+'"[^>]*>)'+reEsc(o)+'<'); if(rx.test(head)){head=head.replace(rx,(m,a)=>a+hEsc(e.val)+"<"); break}}
+      s=head+s.slice(cut)}
+    if(!tparse(s)) throw new Error("Не могу безопасно сохранить: после правки файл "+n+" читается неправильно. Сайт не изменён.");
+    out[n]=s}
+  return out;
+}
 
 /* ---------- фото по сезонам ---------- */
 const SEAS=[["spring","Весна","с 20 марта","весны","20 марта"],["summer","Лето","с 20 июня","лета","20 июня"],["autumn","Осень","с 20 сентября","осени","20 сентября"],["winter","Зима","с 20 декабря","зимы","20 декабря"]];
