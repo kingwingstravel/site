@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пульт сайта — King Wings Travel B2C</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="KW B2C пульт">
+<meta name="theme-color" content="#1A1F47">
+<style>
+:root{--navy:#1A1F47;--teal:#1f6f85;--gold:#E9B13F;--bg:#F3F6F9;--card:#fff;--ink:#161a36;--soft:#56607f;--line:#d9e1ea;--ok:#177245;--okbg:#e4f5ec;--bad:#b3261e;--badbg:#fdeceb;--wait:#8a5a00;--waitbg:#fff3d6;--r:14px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:400 17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+h1,h2,p{margin:0}
+h1{font-size:22px;line-height:1.2}
+h2{font-size:20px;line-height:1.25}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.bar{background:var(--navy);color:#fff;padding:16px 20px}
+.bar .in{max-width:860px;margin:0 auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.bar p{color:#c9cfe8;font-size:15px}
+.bar a.open{margin-left:auto;color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:10px;padding:10px 14px;text-decoration:none;font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+.bar a.open:hover{background:rgba(255,255,255,.12)}
+main{max-width:860px;margin:0 auto;padding:20px 16px 120px;display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.card>h2{margin-bottom:6px}
+.lead{color:var(--soft);font-size:15.5px;margin-bottom:14px}
+.rows{display:grid;gap:0}
+.rowi{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.rowi:first-child{border-top:0}
+.dot{flex:none;width:14px;height:14px;border-radius:50%;margin-top:6px;background:#b8c0d4}
+.rowi.ok .dot{background:var(--ok)}.rowi.bad .dot{background:var(--bad)}.rowi.wait .dot{background:var(--gold)}
+.rowi b{display:block;font-weight:600}
+.rowi small{display:block;color:var(--soft);font-size:15px}
+.btn{font:600 17px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:13px 18px;min-height:48px;cursor:pointer;transition:background .15s,transform .1s}
+.btn:hover{background:#eef2f7}.btn:active{transform:translateY(1px)}
+.btn.main{background:var(--navy);border-color:var(--navy);color:#fff}.btn.main:hover{background:#2a3068}
+.btn.go{background:var(--ok);border-color:var(--ok);color:#fff}.btn.go:hover{background:#12603a}
+.btn.warn{color:var(--bad);border-color:#e6b4b0}.btn.warn:hover{background:var(--badbg)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.state{display:inline-flex;align-items:center;gap:8px;font-weight:700;border-radius:999px;padding:7px 14px;font-size:15.5px}
+.state.hidden{background:var(--waitbg);color:var(--wait)}.state.live{background:var(--okbg);color:var(--ok)}
+table{border-collapse:collapse;width:100%;margin:6px 0 4px}
+th,td{padding:6px 4px;text-align:center;font-size:15px}
+th{color:var(--soft);font-weight:600}
+td:first-child,th:first-child{text-align:left;white-space:nowrap;padding-right:8px}
+input.n{width:100%;min-width:62px;max-width:96px;font:600 17px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums;text-align:center;padding:11px 4px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+input.n.ch,input.t.ch{border-color:var(--gold);background:#fffaf0}
+input.n.err,input.t.err{border-color:var(--bad);background:var(--badbg)}
+input.t{width:100%;font:500 17px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:13px 12px;border:1px solid var(--line);border-radius:10px}
+h3{font-size:16px;margin:16px 0 2px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:6px 0 2px;max-width:560px}
+.days label{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;cursor:pointer;font-weight:600;font-size:15.5px;user-select:none}
+.days input{width:18px;height:18px;accent-color:var(--navy)}
+.days label:has(input:checked){background:#e9edf8;border-color:var(--navy)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:420px}
+.two label,.one label{display:block;font-size:15px;color:var(--soft);font-weight:600;margin-bottom:4px}
+.savebar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 24px rgba(26,31,71,.1);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:none;z-index:5}
+.savebar.on{display:block}
+.savebar .in{max-width:860px;margin:0 auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.savebar p{flex:1;min-width:200px;font-weight:600}
+.msg{border-radius:12px;padding:12px 14px;font-weight:600;display:none}
+.msg.on{display:block}.msg.ok{background:var(--okbg);color:var(--ok)}.msg.bad{background:var(--badbg);color:var(--bad)}.msg.wait{background:var(--waitbg);color:var(--wait)}
+ol{margin:6px 0 0;padding-left:22px;line-height:1.7}
+.skel{height:18px;border-radius:6px;background:linear-gradient(90deg,#e8edf3,#f4f7fa,#e8edf3);background-size:200% 100%;animation:sk 1.2s linear infinite;margin:10px 0}
+@keyframes sk{to{background-position:-200% 0}}
+@media(max-width:560px){.days{grid-template-columns:repeat(4,minmax(0,1fr))}.days label{padding:10px 8px;justify-content:center}.card{padding:16px}th,td{padding:5px 2px;font-size:14px}input.n{font-size:16px;min-width:0;padding:10px 2px}.bar a.open{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.skel{animation:none}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="in">
+  <div><h1>Пульт сайта для туристов</h1><p>kingwingstravel.com · Малайзия · B2C</p></div>
+  <a class="open" href="../" target="_blank" rel="noopener">Открыть сайт</a>
+</div></div>
+<main>
+  <div class="msg" id="msg" role="status" aria-live="polite"></div>
+
+  <section class="card" id="keyCard" hidden>
+    <h2>Сначала вставьте ключ</h2>
+    <p class="lead">Ключ нужен один раз на этом телефоне или компьютере. Без него пульт только показывает, но не сохраняет.</p>
+    <ol>
+      <li>Откройте <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">страницу создания ключа в GitHub</a>.</li>
+      <li>Token name: <b>Пульт сайта</b>. Expiration: <b>No expiration</b>.</li>
+      <li>Repository access: <b>Only select repositories</b> → выберите <b>site</b>.</li>
+      <li>Permissions → Repository permissions → <b>Contents: Read and write</b>.</li>
+      <li>Нажмите <b>Generate token</b>, скопируйте ключ и вставьте сюда.</li>
+    </ol>
+    <div class="one" style="margin-top:14px"><label for="keyIn">Ключ GitHub</label><input class="t" id="keyIn" type="password" autocomplete="off" placeholder="github_pat_…"></div>
+    <div class="acts"><button class="btn main" id="keySave">Сохранить ключ</button></div>
+  </section>
+
+  <section class="card">
+    <h2>Контроль</h2>
+    <p class="lead">Что сейчас с сайтом. Зелёная точка — всё в порядке.</p>
+    <div class="rows" id="checks"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+    <div class="acts"><button class="btn" id="recheck">Проверить ещё раз</button></div>
+  </section>
+
+  <section class="card">
+    <h2>Запуск в Google</h2>
+    <p class="lead">Пока сайт скрыт, его видят только те, кому вы дали ссылку. После запуска Google начнёт показывать его в поиске.</p>
+    <p><span class="state" id="pubState">…</span></p>
+    <div class="acts"><button class="btn go" id="launch" hidden>Открыть сайт для Google</button><button class="btn warn" id="hide" hidden>Скрыть сайт от Google</button></div>
+    <div id="after" hidden>
+      <h3>После запуска, один раз</h3>
+      <ol>
+        <li>Откройте <a href="https://search.google.com/search-console" target="_blank" rel="noopener">Google Search Console</a> и добавьте сайт kingwingstravel.com.</li>
+        <li>В разделе «Файлы Sitemap» вставьте: <b>https://kingwingstravel.com/sitemap.xml</b></li>
+        <li>Поставьте ссылку на сайт в Instagram и TikTok.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Частный тур: цены</h2>
+    <p class="lead">Доллары с одного человека. Цена «от» на главной берётся сама: 3 звезды, 4 дня, 4 гостя.</p>
+    <div id="privBox"><div class="skel"></div><div class="skel"></div></div>
+  </section>
+
+  <section class="card">
+    <h2>Сборный тур: цены и дни выезда</h2>
+    <p class="lead">Доллары за одно место.</p>
+    <div id="sharBox"><div class="skel"></div></div>
+  </section>
+
+  <section class="card">
+    <h2>Номер WhatsApp</h2>
+    <p class="lead">На этот номер приходят все заявки с сайта. Только цифры, с кодом страны, без плюса.</p>
+    <div class="one" style="max-width:320px"><label for="wa">Номер</label><input class="t" id="wa" inputmode="numeric" autocomplete="off"></div>
+  </section>
+
+  <section class="card">
+    <h2>Тексты и фото</h2>
+    <p class="lead">Тексты и фото через пульт не меняются: это правка самих файлов сайта. Как это сделать, написано в файле README в хранилище и в «Паспорте проекта» на Google Диске.</p>
+    <div class="acts"><a class="btn" href="https://github.com/kingwingstravel/site" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">Файлы сайта в GitHub</a><button class="btn warn" id="keyDrop" hidden>Убрать ключ с этого устройства</button></div>
+  </section>
+</main>
+
+<div class="savebar" id="savebar"><div class="in">
+  <p id="saveTxt">Есть несохранённые изменения</p>
+  <button class="btn" id="cancel">Отменить</button>
+  <button class="btn main" id="save">Сохранить на сайт</button>
+</div></div>
+
+<script>
+const OWNER="kingwingstravel", REPO="site", BRANCH="main", API="https://api.github.com/repos/"+OWNER+"/"+REPO;
+const FILES=["index.html","private.html","shared.html"];
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let KEY=""; try{KEY=localStorage.getItem("kwSiteKey")||""}catch(e){}
+let SRC={}, CUR=null, busy=false;
+
+function msg(text,kind){const m=$("#msg"); if(!text){m.className="msg";return} m.textContent=text; m.className="msg on "+(kind||"ok"); if(kind!=="wait") m.scrollIntoView({block:"nearest",behavior:"smooth"})}
+async function gh(path,opt={}){
+  const h={Accept:opt.raw?"application/vnd.github.raw+json":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"};
+  if(KEY) h.Authorization="Bearer "+KEY;
+  if(opt.body) h["Content-Type"]="application/json";
+  const r=await fetch(API+path,{method:opt.method||"GET",headers:h,body:opt.body?JSON.stringify(opt.body):undefined,cache:"no-store"});
+  if(r.status===401) throw new Error("Ключ не подходит или отозван. Вставьте новый ключ.");
+  if(r.status===403||r.status===404){const t=await r.text(); throw new Error(/rate limit/i.test(t)?"GitHub просит подождать: слишком много запросов. Попробуйте через час или вставьте ключ.":opt.method?"У ключа нет права менять сайт. Нужен ключ с доступом к хранилищу site и правом Contents: Read and write.":"GitHub не отдал файл ("+r.status+").")}
+  if(!r.ok) throw new Error("GitHub ответил ошибкой "+r.status+". Попробуйте ещё раз.");
+  return opt.raw?r.text():r.json();
+}
+
+/* ---------- чтение настроек из файлов сайта ---------- */
+const RX={
+  price:/const PRICE=\{3:\{4:\[([\d,]+)\],5:\[([\d,]+)\],6:\[([\d,]+)\]\},\s*4:\{4:\[([\d,]+)\],5:\[([\d,]+)\],6:\[([\d,]+)\]\}\};/,
+  dinner:/const DINNER=\{4:(\d+),5:(\d+),6:(\d+)\}/,
+  seat:/const PRICE=\{1:(\d+),2:(\d+)\};/,
+  depart:/const DEPART=\{1:\[([\d,]*)\],2:\[([\d,]*)\]\};/,
+  from:/const FROM_PRIVATE=(\d+), FROM_SEAT=(\d+);/,
+  wa:/const WA="(\d+)";/
+};
+const NOINDEX='<meta name="robots" content="noindex">\n';
+function parse(src){
+  const p=RX.price.exec(src["private.html"]), d=RX.dinner.exec(src["private.html"]), s=RX.seat.exec(src["shared.html"]), dp=RX.depart.exec(src["shared.html"]), f=RX.from.exec(src["index.html"]), w=RX.wa.exec(src["index.html"]);
+  if(!p||!d||!s||!dp||!f||!w) throw new Error("Пульт не нашёл в файлах сайта строки с ценами. Похоже, файлы меняли вручную. Цены нужно поправить в самих файлах.");
+  const arr=x=>x.split(",").filter(Boolean).map(Number);
+  return {price:{3:{4:arr(p[1]),5:arr(p[2]),6:arr(p[3])},4:{4:arr(p[4]),5:arr(p[5]),6:arr(p[6])}},
+    dinner:{4:+d[1],5:+d[2],6:+d[3]}, seat:{1:+s[1],2:+s[2]}, depart:{1:arr(dp[1]),2:arr(dp[2])},
+    from:{priv:+f[1],seat:+f[2]}, wa:w[1], hidden:FILES.map(n=>src[n].includes('name="robots" content="noindex"'))};
+}
+const fmtWa=d=>d.length===11&&d[0]==="7"?`+7 ${d.slice(1,4)} ${d.slice(4,7)} ${d.slice(7)}`:"+"+d;
+
+/* ---------- запись настроек в текст файлов ---------- */
+function sub(text,re,to,n,what){let c=0; const out=text.replace(re,(...a)=>{c++; return typeof to==="function"?to(...a):to}); if(c!==n) throw new Error("Не могу безопасно сохранить: «"+what+"» в файле стоит не так, как ждёт пульт (нашёл "+c+", нужно "+n+"). Сайт не изменён."); return out}
+function build(src,v){
+  const out={...src}, L=a=>a.join(","), fp=v.price[3][4][1], fs=v.seat[1];
+  let t=out["private.html"];
+  t=sub(t,RX.price,`const PRICE={3:{4:[${L(v.price[3][4])}],5:[${L(v.price[3][5])}],6:[${L(v.price[3][6])}]},\n             4:{4:[${L(v.price[4][4])}],5:[${L(v.price[4][5])}],6:[${L(v.price[4][6])}]}};`,1,"таблица цен");
+  t=sub(t,RX.dinner,`const DINNER={4:${v.dinner[4]},5:${v.dinner[5]},6:${v.dinner[6]}}`,1,"ужины");
+  t=sub(t,/4 days from USD \d+ per person/g,`4 days from USD ${fp} per person`,2,"цена от, английский");
+  t=sub(t,/4 hari dari USD \d+ seorang/g,`4 hari dari USD ${fp} seorang`,1,"цена от, малайский");
+  t=sub(t,RX.wa,`const WA="${v.wa}";`,1,"номер"); t=sub(t,/WhatsApp \+[\d ]*\d/g,"WhatsApp "+fmtWa(v.wa),1,"номер на странице");
+  out["private.html"]=t;
+  t=out["shared.html"];
+  t=sub(t,RX.seat,`const PRICE={1:${v.seat[1]},2:${v.seat[2]}};`,1,"цены мест");
+  t=sub(t,RX.depart,`const DEPART={1:[${L(v.depart[1])}],2:[${L(v.depart[2])}]};`,1,"дни выезда");
+  t=sub(t,/One day from USD \d+ per seat/g,`One day from USD ${fs} per seat`,2,"цена от, английский");
+  t=sub(t,/Sehari dari USD \d+ setiap tempat duduk/g,`Sehari dari USD ${fs} setiap tempat duduk`,1,"цена от, малайский");
+  t=sub(t,RX.wa,`const WA="${v.wa}";`,1,"номер"); t=sub(t,/WhatsApp \+[\d ]*\d/g,"WhatsApp "+fmtWa(v.wa),1,"номер на странице");
+  out["shared.html"]=t;
+  t=out["index.html"];
+  t=sub(t,RX.from,`const FROM_PRIVATE=${fp}, FROM_SEAT=${fs};`,1,"цены от");
+  t=sub(t,/guests from USD \d+,/g,`guests from USD ${fp},`,2,"описание для поиска");
+  t=sub(t,/Charyn from USD \d+,/g,`Charyn from USD ${fs},`,2,"описание для поиска");
+  t=sub(t,/from USD \d+ per person/g,`from USD ${fp} per person`,1,"цена от на главной");
+  t=sub(t,/from USD \d+ per seat/g,`from USD ${fs} per seat`,1,"цена места на главной");
+  t=sub(t,/tetamu dari USD \d+,/g,`tetamu dari USD ${fp},`,1,"описание на малайском");
+  t=sub(t,/Charyn dari USD \d+,/g,`Charyn dari USD ${fs},`,1,"описание на малайском");
+  t=sub(t,RX.wa,`const WA="${v.wa}";`,1,"номер"); t=sub(t,/WhatsApp \+[\d ]*\d/g,"WhatsApp "+fmtWa(v.wa),1,"номер на странице");
+  t=sub(t,/"telephone": "\+\d+"/,`"telephone": "+${v.wa}"`,1,"номер для Google");
+  out["index.html"]=t;
+  return out;
+}
+function setHidden(src,hide){
+  const out={};
+  for(const n of FILES){let t=src[n];
+    t=t.replace(/<meta name="robots" content="noindex">\n/,"").replace(/<meta name="claude:search" content="[^"]*">\n/,"");
+    if(hide){const m=/<meta name="description" content="[^"]*">\n/.exec(t); if(!m) throw new Error("Не нашёл в файле "+n+" место для строки, скрывающей сайт. Сайт не изменён."); t=t.slice(0,m.index+m[0].length)+NOINDEX+t.slice(m.index+m[0].length)}
+    out[n]=t}
+  return out;
+}
+async function commit(files,message){
+  const ref=await gh("/git/ref/heads/"+BRANCH), base=ref.object.sha, c0=await gh("/git/commits/"+base), tree=[];
+  for(const n of Object.keys(files)){const b=await gh("/git/blobs",{method:"POST",body:{content:files[n],encoding:"utf-8"}}); tree.push({path:n,mode:"100644",type:"blob",sha:b.sha})}
+  const t=await gh("/git/trees",{method:"POST",body:{base_tree:c0.tree.sha,tree}});
+  const c=await gh("/git/commits",{method:"POST",body:{message,tree:t.sha,parents:[base]}});
+  await gh("/git/refs/heads/"+BRANCH,{method:"PATCH",body:{sha:c.sha}});
+}
+
+/* ---------- экран ---------- */
+const DAYS=[[1,"Пн"],[2,"Вт"],[3,"Ср"],[4,"Чт"],[5,"Пт"],[6,"Сб"],[0,"Вс"]];
+function drawForms(){
+  const v=CUR, G=[2,4,6,8];
+  const tbl=h=>`<h3>Отель ${h} звезды</h3><table><tr><th>Тур</th>${G.map(g=>`<th>${g} гост.</th>`).join("")}</tr>${[4,5,6].map(d=>`<tr><td>${d} ${d===4?"дня":"дней"}</td>${G.map((g,i)=>`<td><input class="n" inputmode="numeric" aria-label="${h} звезды, ${d} дней, ${g} гостей" data-k="price.${h}.${d}.${i}" value="${v.price[h][d][i]}"></td>`).join("")}</tr>`).join("")}</table>`;
+  $("#privBox").innerHTML=tbl(3)+tbl(4)+`<h3>Доплата за ужины в Алматы, с человека</h3><table><tr><th>Тур</th><th>4 дня</th><th>5 дней</th><th>6 дней</th></tr><tr><td>Ужины</td>${[4,5,6].map(d=>`<td><input class="n" inputmode="numeric" aria-label="Ужины, тур ${d} дней" data-k="dinner.${d}" value="${v.dinner[d]}"></td>`).join("")}</tr></table>`;
+  const days=t=>`<div class="days">${DAYS.map(([n,l])=>`<label><input type="checkbox" data-day="${t}.${n}" ${v.depart[t].includes(n)?"checked":""}>${l}</label>`).join("")}</div>`;
+  $("#sharBox").innerHTML=`<div class="two"><div><label for="s1">1 день</label><input class="n" id="s1" inputmode="numeric" data-k="seat.1" value="${v.seat[1]}"></div><div><label for="s2">2 дня</label><input class="n" id="s2" inputmode="numeric" data-k="seat.2" value="${v.seat[2]}"></div></div><h3>Дни выезда, тур на 1 день</h3>${days(1)}<h3>Дни выезда, тур на 2 дня</h3>${days(2)}`;
+  $("#wa").value=v.wa;
+  $$("[data-k],[data-day],#wa").forEach(i=>i.addEventListener("input",changed));
+  const hid=v.hidden.every(Boolean), live=v.hidden.every(x=>!x);
+  const st=$("#pubState"); st.className="state "+(live?"live":"hidden"); st.textContent=live?"Сайт открыт для Google":hid?"Сайт скрыт от Google":"Часть страниц скрыта, часть открыта";
+  $("#launch").hidden=live; $("#hide").hidden=hid; $("#after").hidden=!live;
+}
+function read(){
+  const v=JSON.parse(JSON.stringify(CUR)); let ok=true;
+  $$("[data-k]").forEach(i=>{const n=i.value.trim(), good=/^\d{1,5}$/.test(n)&&+n>0; i.classList.toggle("err",!good); if(!good){ok=false;return}
+    const k=i.dataset.k.split("."); if(k[0]==="price") v.price[k[1]][k[2]][+k[3]]=+n; else v[k[0]][k[1]]=+n});
+  for(const t of [1,2]){v.depart[t]=DAYS.map(d=>d[0]).filter(n=>$(`[data-day="${t}.${n}"]`).checked); if(!v.depart[t].length) ok=false}
+  const w=$("#wa").value.replace(/\D/g,""), wok=w.length>=10&&w.length<=15; $("#wa").classList.toggle("err",!wok); if(wok) v.wa=w; else ok=false;
+  return {v,ok};
+}
+function changed(){
+  const {v,ok}=read(), same=JSON.stringify(v)===JSON.stringify(CUR);
+  $$("[data-k]").forEach(i=>{const k=i.dataset.k.split("."), old=k[0]==="price"?CUR.price[k[1]][k[2]][+k[3]]:CUR[k[0]][k[1]]; i.classList.toggle("ch",String(old)!==i.value.trim()&&!i.classList.contains("err"))});
+  $("#wa").classList.toggle("ch",$("#wa").value.replace(/\D/g,"")!==CUR.wa&&!$("#wa").classList.contains("err"));
+  $("#savebar").classList.toggle("on",!same||!ok);
+  $("#saveTxt").textContent=ok?"Есть несохранённые изменения":"Проверьте поля, выделенные красным. В каждом туре нужен хотя бы один день выезда.";
+  $("#save").disabled=!ok||same||busy;
+}
+async function load(){
+  const got=await Promise.all(FILES.map(n=>gh("/contents/"+n+"?ref="+BRANCH,{raw:true})));
+  SRC={}; FILES.forEach((n,i)=>SRC[n]=got[i]); CUR=parse(SRC); drawForms(); $("#savebar").classList.remove("on");
+}
+function needKey(){if(KEY) return false; $("#keyCard").hidden=false; $("#keyCard").scrollIntoView({behavior:"smooth"}); $("#keyIn").focus(); msg("Чтобы сохранять, сначала вставьте ключ.","wait"); return true}
+async function act(fn,done){
+  if(busy||needKey()) return; busy=true; $$("button").forEach(b=>b.disabled=true); msg("Сохраняю…","wait");
+  try{await load(); await fn(); await load(); msg(done,"ok"); setTimeout(checks,4000)}
+  catch(e){msg(e.message||String(e),"bad")}
+  busy=false; $$("button").forEach(b=>b.disabled=false); changed();
+}
+$("#save").onclick=()=>{const {v,ok}=read(); if(!ok) return; act(async()=>{const files=build(SRC,v), ch={}; FILES.forEach(n=>{if(files[n]!==SRC[n]) ch[n]=files[n]}); if(Object.keys(ch).length) await commit(ch,"Пульт: цены, дни выезда или номер WhatsApp")},"Сохранено. Сайт обновится сам через 2–3 минуты, на английском и малайском.")};
+$("#cancel").onclick=()=>{drawForms(); $("#savebar").classList.remove("on"); msg("")};
+$("#launch").onclick=()=>{if(confirm("Открыть сайт для Google?\n\nПосле этого сайт начнёт появляться в поиске. Скрыть обратно можно в любой момент.")) act(async()=>commit(setHidden(SRC,false),"Пульт: сайт открыт для Google"),"Сайт открыт для Google. Изменение появится на сайте через 2–3 минуты. Ниже написано, что сделать дальше.")};
+$("#hide").onclick=()=>{if(confirm("Скрыть сайт от Google?\n\nСайт продолжит работать по ссылке, но из поиска постепенно пропадёт.")) act(async()=>commit(setHidden(SRC,true),"Пульт: сайт скрыт от Google"),"Сайт скрыт от Google. Изменение появится через 2–3 минуты.")};
+$("#keySave").onclick=async()=>{const k=$("#keyIn").value.trim(); if(!k) return; KEY=k; msg("Проверяю ключ…","wait");
+  try{const r=await gh(""); if(!r.permissions||!r.permissions.push) throw new Error("Ключ принят, но у него нет права менять сайт. Нужен доступ к хранилищу site и право Contents: Read and write.");
+    try{localStorage.setItem("kwSiteKey",k)}catch(e){} $("#keyCard").hidden=true; $("#keyDrop").hidden=false; $("#keyIn").value=""; msg("Ключ сохранён на этом устройстве. Теперь можно сохранять.","ok")}
+  catch(e){KEY=""; msg(e.message,"bad")}};
+$("#keyDrop").onclick=()=>{if(!confirm("Убрать ключ с этого устройства? Пульт перестанет сохранять, пока не вставите ключ снова.")) return; KEY=""; try{localStorage.removeItem("kwSiteKey")}catch(e){} $("#keyDrop").hidden=true; $("#keyCard").hidden=false; msg("Ключ убран с этого устройства.","ok")};
+window.addEventListener("beforeunload",e=>{if($("#savebar").classList.contains("on")&&!busy){e.preventDefault(); e.returnValue=""}});
+
+/* ---------- контроль ---------- */
+const ago=d=>{const m=Math.round((Date.now()-new Date(d))/60000); return m<2?"только что":m<60?m+" мин назад":m<1440?Math.round(m/60)+" ч назад":Math.round(m/1440)+" дн назад"};
+async function checks(){
+  const box=$("#checks"), rows=[]; const add=(s,b,t)=>rows.push(`<div class="rowi ${s}"><span class="dot"></span><div><b>${esc(b)}</b><small>${esc(t)}</small></div></div>`);
+  const live={};
+  await Promise.all(["index.html","private.html","shared.html","index-ms.html","private-ms.html","shared-ms.html"].map(async n=>{try{const r=await fetch("../"+n+"?v="+Date.now(),{cache:"no-store"}); live[n]=r.ok?await r.text():""}catch(e){live[n]=""}}));
+  const up=FILES.every(n=>live[n]);
+  add(up?"ok":"bad",up?"Сайт открывается":"Сайт не открывается",up?"Все три страницы на английском отвечают.":"Одна из страниц не ответила. Проверьте интернет и нажмите «Проверить ещё раз».");
+  add(location.protocol==="https:"?"ok":"wait",location.protocol==="https:"?"Замочек стоит":"Пульт открыт без замочка","Адрес сайта: https://kingwingstravel.com");
+  const ms=["index-ms.html","private-ms.html","shared-ms.html"].every(n=>live[n].includes('lang="ms"'));
+  add(ms?"ok":"bad",ms?"Малайские страницы на месте":"Малайские страницы не открываются",ms?"Их собирает робот GitHub из английских.":"Робот GitHub не собрал малайские страницы.");
+  if(CUR){
+    const hid=CUR.hidden.every(Boolean), open=CUR.hidden.every(x=>!x);
+    add(open?"ok":"wait",open?"Сайт открыт для Google":hid?"Сайт скрыт от Google":"Часть страниц скрыта от Google",open?"Google может показывать сайт в поиске.":"Так задумано до запуска. Кнопка запуска ниже.");
+    const p=RX.price.exec(live["private.html"]||""), same=p&&p[0]===RX.price.exec(SRC["private.html"])[0]&&(RX.seat.exec(live["shared.html"]||"")||[])[0]===RX.seat.exec(SRC["shared.html"])[0]&&live["index.html"].includes('content="noindex"')===SRC["index.html"].includes('content="noindex"');
+    add(same?"ok":"wait",same?"На сайте последние цены":"Сайт обновляется",same?`Частный тур от USD ${CUR.price[3][4][1]}, место в сборном от USD ${CUR.seat[1]}. WhatsApp ${fmtWa(CUR.wa)}.`:"Изменения сохранены и появятся на сайте через 2–3 минуты.");
+    const okFrom=CUR.from.priv===CUR.price[3][4][1]&&CUR.from.seat===CUR.seat[1];
+    if(!okFrom) add("bad","Цена «от» на главной не совпадает с таблицей","Нажмите «Сохранить на сайт» после любой правки цены, пульт выровняет сам.");
+  }
+  try{const r=await gh("/actions/runs?per_page=5&branch="+BRANCH), run=(r.workflow_runs||[]).find(x=>x.name==="Publish site");
+    if(run){const good=run.conclusion==="success", going=run.status!=="completed"; add(going?"wait":good?"ok":"bad",going?"Робот публикует сайт":good?"Последняя публикация прошла":"Последняя публикация не удалась",(going?"Началось ":"Было ")+ago(run.updated_at)+"."+(good||going?"":" Сохраните ещё раз. Если не поможет, покажите эту строку программисту."))}}
+  catch(e){add("wait","Не удалось спросить робота GitHub",e.message)}
+  box.innerHTML=rows.join("");
+}
+$("#recheck").onclick=async()=>{$("#checks").innerHTML='<div class="skel"></div><div class="skel"></div>'; try{await load()}catch(e){msg(e.message,"bad")} checks()};
+
+(async()=>{ $("#keyCard").hidden=!!KEY; $("#keyDrop").hidden=!KEY;
+  try{await load()}catch(e){msg(e.message,"bad")}
+  checks(); })();
+</script>
+</body>
+</html>
