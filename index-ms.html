@@ -27,7 +27,8 @@
 <meta property="og:locale:alternate" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1A1F47">
-<link rel="preload" as="image" href="img/h-hero.webp" imagesrcset="img/h-hero-800.webp 800w, img/h-hero.webp 1400w" imagesizes="(max-width:900px) 100vw, 50vw" fetchpriority="high">
+<link rel="preload" as="image" href="img/h-family-m.webp" media="(max-width:900px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/h-family.webp" media="(min-width:901px)" fetchpriority="high">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TravelAgency", "@id": "https://kingwingstravel.com/#company", "name": "King Wings Travel", "url": "https://kingwingstravel.com/", "logo": "https://kingwingstravel.com/icon-512.png", "image": "https://kingwingstravel.com/og.jpg", "telephone": "+77783138201", "address": {"@type": "PostalAddress", "addressLocality": "Almaty", "addressCountry": "KZ"}, "areaServed": {"@type": "City", "name": "Almaty"}, "availableLanguage": ["en", "ms"], "sameAs": ["https://www.instagram.com/king_wings_travel/", "https://www.tiktok.com/@kingwingstravel"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
@@ -68,7 +69,8 @@ a{color:inherit}
 .lang button{min-width:48px;min-height:40px;border:0;background:transparent;color:#fff;font:600 14px/1 "Instrument Sans",sans-serif;cursor:pointer}
 .lang button[aria-pressed=true]{background:#fff;color:var(--navy)}
 .hero{position:relative;display:grid;grid-template-columns:50% 50%;min-height:100vh;color:#fff;background:var(--navy)}
-.hero>img{width:100%;height:100%;min-height:100vh;object-fit:cover;object-position:12% 50%}
+.hero>picture{display:block;position:relative;min-width:0;min-height:100vh}
+.hero>picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
 .hero::after{content:"";position:absolute;inset:0 50% auto 0;height:170px;background:linear-gradient(180deg,rgba(26,31,71,.6) 0,rgba(26,31,71,0) 100%);pointer-events:none}
 .hero .txt{display:flex;flex-direction:column;justify-content:center;padding:96px max(20px,calc((100vw - var(--wrap))/2)) 40px clamp(28px,4vw,56px);animation:rise .7s ease-out both;min-width:0}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
@@ -83,7 +85,7 @@ a{color:inherit}
 .ways .from{grid-column:1;color:var(--gold);font-weight:600;font-variant-numeric:tabular-nums}
 .ways svg{grid-column:2;grid-row:1/4;width:28px;height:28px;stroke:var(--gold);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s ease-out}
 .ways a:hover svg{transform:translateX(4px)}
-@media(max-width:900px){.hero{grid-template-columns:1fr;grid-template-rows:auto 1fr}.hero>img{height:16vh;min-height:0;object-position:30% 30%}.hero::after{inset:0 0 auto 0;height:110px}.hero .txt{justify-content:flex-start;padding:18px 20px 24px}.hero h1{font-size:clamp(27px,7.2vw,40px)}.hero p.lead{font-size:16px;line-height:1.45;margin:8px 0 14px}.ways{gap:10px}.ways a{padding:12px 16px}.ways .who{font-size:15px}}
+@media(max-width:900px){.hero{grid-template-columns:1fr;grid-template-rows:auto 1fr}.hero>picture{height:16vh;min-height:0}.hero>picture img{object-position:50% 40%}.hero::after{inset:0 0 auto 0;height:110px}.hero .txt{justify-content:flex-start;padding:18px 20px 24px}.hero h1{font-size:clamp(27px,7.2vw,40px)}.hero p.lead{font-size:16px;line-height:1.45;margin:8px 0 14px}.ways{gap:10px}.ways a{padding:12px 16px}.ways .who{font-size:15px}}
 @media(max-width:760px){.top .wrap{height:64px}.brand{font-size:18px}.lang button{min-width:40px}}
 </style>
 <header class="top">
@@ -97,7 +99,7 @@ a{color:inherit}
 </header>
 <main>
 <section class="hero" id="top">
-  <img src="img/h-hero.webp" srcset="img/h-hero-800.webp 800w, img/h-hero.webp 1400w" sizes="(max-width:900px) 100vw, 50vw" width="1400" height="1050" alt="A family laughing together on a bench in a snow-covered Almaty park" fetchpriority="high">
+  <picture><source media="(max-width:900px)" srcset="img/h-family-m.webp" width="780" height="299"><img src="img/h-family.webp" width="1000" height="1333" alt="A family of four guests standing together in a snow-covered park in Almaty" fetchpriority="high"></picture>
   <div class="txt">
     <h1 data-t="h1">Lawatan mesra Muslim di Almaty</h1>
     <p class="lead" data-t="heroP">King Wings Travel ialah syarikat pelancongan di Almaty untuk tetamu dari Malaysia. Bayar 30% untuk tempah, bakinya semasa tiba.</p>
@@ -184,7 +186,7 @@ footer .soc a:hover{color:var(--gold)}
       </div>
       <p class="tel">WhatsApp +7 778 313 8201</p>
     </div>
-    <div class="photo"><img src="img/h-bench.webp" srcset="img/h-bench-640.webp 640w, img/h-bench.webp 1000w" sizes="(max-width:900px) 100vw, 60vw" width="1000" height="750" loading="lazy" alt="Guests resting on a park bench under snow-covered trees in Almaty"></div>
+    <div class="photo"><img src="img/h-guest.webp" srcset="img/h-guest-640.webp 640w, img/h-guest.webp 1000w" sizes="(max-width:900px) 100vw, 60vw" width="1000" height="750" loading="lazy" alt="A smiling guest in a snowy Almaty park with a pigeon sitting on his fur hat"></div>
   </div>
 </section>
 </main>

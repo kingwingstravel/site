@@ -257,7 +257,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:space-betw
 footer .soc{display:flex;gap:6px}
 footer .soc a{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:10px 8px;min-height:44px;display:inline-flex;align-items:center}
 footer .soc a:hover{color:var(--gold)}
-.gq{margin:30px 0 0;padding:18px 0 0;border-top:3px solid var(--gold);max-width:46ch}
+.gq{margin:30px 0 0;padding:18px 0 0;border-top:3px solid var(--gold);max-width:520px;display:grid;grid-template-columns:96px 1fr;gap:18px;align-items:center}
+.gq img{width:96px;height:120px;object-fit:cover;border-radius:10px;display:block}
+.gq>div{min-width:0}
 .gq blockquote{margin:0 0 8px;font:600 clamp(19px,1.55vw,22px)/1.32 "Bricolage Grotesque",sans-serif;letter-spacing:-.01em;color:var(--navy)}
 .gq figcaption{font-size:16px;color:var(--soft)}
 @media(max-width:900px){.cgrid{grid-template-columns:1fr;gap:30px}.cgrid .photo{aspect-ratio:16/10;max-height:none}.cta2 .btn{width:100%}}
@@ -272,7 +274,7 @@ footer .soc a:hover{color:var(--gold)}
         <a class="btn btn-line" href="private.html" data-t="btnPrivate">See private tours</a>
       </div>
       <p class="tel">WhatsApp +7 778 313 8201</p>
-      <figure class="gq"><blockquote data-t="gq">Here it is safe and easy, and everything is very beautiful.</blockquote><figcaption data-t="gqW">Nammon and Bew from Thailand, said on video at Kaindy Lake</figcaption></figure>
+      <figure class="gq"><img src="img/s-guests.webp" width="240" height="300" loading="lazy" alt="Nammon and Bew, guests from Thailand, at Kaindy Lake in the snow"><div><blockquote data-t="gq">Here it is safe and easy, and everything is very beautiful.</blockquote><figcaption data-t="gqW">Nammon and Bew from Thailand, said on video at Kaindy Lake</figcaption></div></figure>
     </div>
     <div class="photo"><img src="img/s-group.webp" srcset="img/s-group-640.webp 640w, img/s-group.webp 800w" sizes="(max-width:900px) 100vw, 60vw" width="800" height="1000" loading="lazy" style="object-position:50% 85%" alt="A tour group standing in the snow with the Kolsai mountains behind them"></div>
   </div>
