@@ -18,7 +18,9 @@ const PAGES=["index.html","private.html","shared.html"];
 
 try{
   const {slots}=JSON.parse(fs.readFileSync(path.join(root,"seasons/slots.json"),"utf8"));
-  let sharp=null;
+  let sharp=null, own={};
+  // Свои описания фото для сезона (необязательно): seasons/<сезон>/alts.json = {"<id>":{"en":"…","ms":"…"}}
+  try{own=JSON.parse(fs.readFileSync(path.join(root,"seasons",season,"alts.json"),"utf8"))}catch(e){}
   for(const s of slots){
     const src=path.join(root,"seasons",season,s.id+".jpg");
     if(!fs.existsSync(src)){report.usual.push(s.id); continue}
@@ -28,8 +30,10 @@ try{
       for(const [file,w,h] of s.out){
         const dst=path.join(root,file), limit=Math.max(fs.existsSync(dst)?fs.statSync(dst).size*1.1:0,w*h*0.11);
         let buf=null;
-        for(const q of [72,64,56,48,40]){
-          const img=sharp(src).rotate().resize(w,h,{fit:"cover",position:sharp.strategy.attention});
+        // для отдельного размера можно дать свой кадр: seasons/<сезон>/<имя файла без расширения>.jpg (например h-family-m.jpg)
+        const special=path.join(root,"seasons",season,path.basename(file).replace(/\.\w+$/,"")+".jpg"), from=special!==src&&fs.existsSync(special)?special:src;
+        for(const q of [72,64,56,48,40,32]){
+          const img=sharp(from).rotate().resize(w,h,{fit:"cover",position:sharp.strategy.attention});
           buf=await (file.endsWith(".jpg")?img.jpeg({quality:q+8,mozjpeg:true,progressive:true}):img.webp({quality:q,effort:6})).toBuffer();
           if(buf.length<=limit) break;
         }
@@ -40,7 +44,7 @@ try{
       for(const [dst,buf] of made) fs.writeFileSync(dst,buf);     // пишем только когда все размеры готовы
       for(const p of PAGES){
         const f=path.join(root,p); let t=fs.readFileSync(f,"utf8"), t0=t;
-        for(const [from,to] of s.alt||[]) t=t.split(from).join(to);
+        (s.alt||[]).forEach(([from,to],i)=>{const o=own[s.id]&&own[s.id][i?"ms":"en"]; t=t.split(from).join(String(o||to).replace(/["<>]/g,""))});
         if(t!==t0) fs.writeFileSync(f,t);
       }
       report.applied.push(s.id);
