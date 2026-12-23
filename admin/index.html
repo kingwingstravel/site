@@ -123,7 +123,7 @@ ol{margin:6px 0 0;padding-left:22px;line-height:1.7}
 
   <section class="card" id="keyCard" hidden>
     <h2>Сначала вставьте ключ</h2>
-    <p class="lead">Ключ нужен один раз на этом телефоне или компьютере. Без него пульт только показывает, но не сохраняет.</p>
+    <p class="lead">Здесь ключа ещё нет. Он хранится отдельно в каждом месте: в значке на главном экране iPhone свой, в Safari свой, на компьютере свой. Вставьте ключ здесь один раз, и больше пульт его не спросит. Ключей можно сделать сколько угодно, старые продолжают работать. Без ключа пульт только показывает, но не сохраняет.</p>
     <ol>
       <li>Откройте <a href="https://github.com/settings/personal-access-tokens/new?name=KW+site+panel&amp;description=King+Wings+B2C+site+control+panel&amp;target_name=kingwingstravel&amp;expires_in=none&amp;contents=write" target="_blank" rel="noopener">готовую страницу ключа в GitHub</a>. Название, срок и права там уже заполнены.</li>
       <li>В блоке Repository access выберите <b>Only select repositories</b> и отметьте <b>site</b>.</li>
@@ -235,7 +235,7 @@ async function gh(path,opt={}){
   if(opt.body) h["Content-Type"]="application/json";
   const r=await fetch(API+path,{method:opt.method||"GET",headers:h,body:opt.body?JSON.stringify(opt.body):undefined,cache:"no-store"});
   if(r.status===401) throw new Error("Ключ не подходит или отозван. Вставьте новый ключ.");
-  if(r.status===403||r.status===404){const t=await r.text(); throw new Error(/rate limit/i.test(t)?"GitHub просит подождать: слишком много запросов. Попробуйте через час или вставьте ключ.":opt.method?"У ключа нет права менять сайт. Нужен ключ с доступом к хранилищу site и правом Contents: Read and write.":"GitHub не отдал файл ("+r.status+").")}
+  if(r.status===403||r.status===404){const t=await r.text(); throw new Error(/rate limit/i.test(t)?"Без ключа GitHub показывает пульт только несколько раз в час. Вставьте ключ ниже, и это пройдёт.":opt.method?"У ключа нет права менять сайт. Нужен ключ с доступом к хранилищу site и правом Contents: Read and write.":"GitHub не отдал файл ("+r.status+").")}
   if(!r.ok) throw new Error("GitHub ответил ошибкой "+r.status+". Попробуйте ещё раз.");
   return opt.raw?r.text():r.json();
 }
