@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shared tour to Kolsai, Kaindy and Charyn Canyon from Almaty — King Wings Travel</title>
+<title>Shared tour to Kolsai, Kaindy &amp; Charyn | King Wings Travel</title>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="KW B2C">
 <meta name="claude:search" content="Draft page of King Wings Travel for a shared group bus tour from Almaty to Kolsai Lake, Kaindy Lake and Charyn Canyon, one day or two days with a night in a village. The visitor picks the tour, the number of seats and a departure date, sees the price per seat and sends a request on WhatsApp. English and Bahasa Melayu, photo-led, navy and teal.">
-<meta name="description" content="A seat on a shared tour from Almaty to Kolsai Lake, Kaindy Lake and Charyn Canyon. One day or two days, fixed departure days, English-speaking guide, price per seat in USD.">
+<meta name="description" content="A seat on a shared tour from Almaty to Kolsai, Kaindy and Charyn Canyon. One or two days, fixed departure days, English-speaking guide, price per seat in USD.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://kingwingstravel.com/shared.html">
 <link rel="alternate" hreflang="en" href="https://kingwingstravel.com/shared.html">
@@ -18,8 +18,8 @@
 <link rel="alternate" hreflang="x-default" href="https://kingwingstravel.com/shared.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="King Wings Travel">
-<meta property="og:title" content="Shared tour to Kolsai, Kaindy and Charyn Canyon from Almaty — King Wings Travel">
-<meta property="og:description" content="A seat on a shared tour from Almaty to Kolsai Lake, Kaindy Lake and Charyn Canyon. One day or two days, fixed departure days, English-speaking guide, price per seat in USD.">
+<meta property="og:title" content="Shared tour to Kolsai, Kaindy &amp; Charyn | King Wings Travel">
+<meta property="og:description" content="A seat on a shared tour from Almaty to Kolsai, Kaindy and Charyn Canyon. One or two days, fixed departure days, English-speaking guide, price per seat in USD.">
 <meta property="og:url" content="https://kingwingstravel.com/shared.html">
 <meta property="og:image" content="https://kingwingstravel.com/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -359,7 +359,7 @@ waHello:"Salam King Wings Travel. Saya ingin bertanya tentang lawatan berkumpula
 waCalc:(s,d)=>`Salam King Wings Travel. Sila tempah tempat duduk untuk lawatan berkumpulan:\nLawatan: ${T.ms.tourName[s.tour]}\nTempat duduk: ${s.pax}\nTarikh: ${d}\nHarga di laman anda: USD ${PRICE[s.tour]} setiap tempat duduk\nHotel saya di Almaty: `
 }};
 // Language: the visitor's own choice wins; otherwise Malay if the phone or browser is set to Malay; otherwise English.
-const META={en:{t:document.title,d:document.querySelector('meta[name=description]').content},ms:{t:"Lawatan berkumpulan ke Kolsai, Kaindy dan Charyn Canyon dari Almaty — King Wings Travel",d:"Tempat duduk dalam lawatan berkumpulan dari Almaty ke Tasik Kolsai, Tasik Kaindy dan Charyn Canyon. Satu hari atau dua hari, hari bertolak tetap, pemandu pelancong berbahasa Inggeris, harga setiap tempat duduk dalam USD."}};
+const META={en:{t:document.title,d:document.querySelector('meta[name=description]').content},ms:{t:"Lawatan berkumpulan Kolsai, Kaindy & Charyn | King Wings",d:"Tempat duduk dalam lawatan berkumpulan dari Almaty ke Kolsai, Kaindy dan Charyn. Sehari atau dua hari, hari bertolak tetap, harga setiap tempat duduk dalam USD."}};
 // English lives in this file. The Malay copy (same name with -ms) is built from it by tools/build-ms.mjs, so texts and prices are edited here only.
 const QS=new URLSearchParams(location.search);
 const PRE=QS.get("prerender")==="ms";
