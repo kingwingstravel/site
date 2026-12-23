@@ -83,7 +83,7 @@ a{color:inherit}
 .ways .from{grid-column:1;color:var(--gold);font-weight:600;font-variant-numeric:tabular-nums}
 .ways svg{grid-column:2;grid-row:1/4;width:28px;height:28px;stroke:var(--gold);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s ease-out}
 .ways a:hover svg{transform:translateX(4px)}
-@media(max-width:900px){.hero{grid-template-columns:1fr;grid-template-rows:auto 1fr}.hero>img{height:20vh;min-height:0;object-position:30% 42%}.hero::after{inset:0 0 auto 0;height:110px}.hero .txt{justify-content:flex-start;padding:18px 20px 24px}.hero h1{font-size:clamp(27px,7.2vw,40px)}.hero p.lead{font-size:16px;line-height:1.45;margin:8px 0 14px}.ways{gap:10px}.ways a{padding:12px 16px}.ways .who{font-size:15px}}
+@media(max-width:900px){.hero{grid-template-columns:1fr;grid-template-rows:auto 1fr}.hero>img{height:16vh;min-height:0;object-position:30% 30%}.hero::after{inset:0 0 auto 0;height:110px}.hero .txt{justify-content:flex-start;padding:18px 20px 24px}.hero h1{font-size:clamp(27px,7.2vw,40px)}.hero p.lead{font-size:16px;line-height:1.45;margin:8px 0 14px}.ways{gap:10px}.ways a{padding:12px 16px}.ways .who{font-size:15px}}
 @media(max-width:760px){.top .wrap{height:64px}.brand{font-size:18px}.lang button{min-width:40px}}
 </style>
 <header class="top">
@@ -102,8 +102,8 @@ a{color:inherit}
     <h1 data-t="h1">Lawatan mesra Muslim di Almaty</h1>
     <p class="lead" data-t="heroP">King Wings Travel ialah syarikat pelancongan di Almaty untuk tetamu dari Malaysia. Pilih cara anda mahu melancong.</p>
     <ul class="ways">
-      <li><a href="private-ms.html"><h2 data-t="w1h">Lawatan persendirian</h2><span class="who" data-t="w1p">4, 5 atau 6 hari untuk 2 hingga 8 tetamu: hotel, kereta dan pemandu pelancong sendiri.</span><span class="from" data-t="w1f">dari USD 395 seorang</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></li>
-      <li><a href="shared-ms.html"><h2 data-t="w2h">Lawatan berkumpulan ke tasik</h2><span class="who" data-t="w2p">Satu tempat duduk dalam bas pelancong ke Kolsai, Kaindy dan Charyn, 1 atau 2 hari.</span><span class="from" data-t="w2f">dari USD 49 setiap tempat duduk</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></li>
+      <li><a href="private-ms.html"><h2 data-t="w1h">Lawatan persendirian</h2><span class="who" data-t="w1p">4, 5 atau 6 hari untuk 2 hingga 8 tetamu: hotel, kereta dan pemandu pelancong sendiri.</span><span class="from" data-t="w1f">dari USD 395 seorang · ≈&nbsp;RM&nbsp;1,610</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></li>
+      <li><a href="shared-ms.html"><h2 data-t="w2h">Lawatan berkumpulan ke tasik</h2><span class="who" data-t="w2p">Satu tempat duduk dalam bas pelancong ke Kolsai, Kaindy dan Charyn, 1 atau 2 hari.</span><span class="from" data-t="w2f">dari USD 49 setiap tempat duduk · ≈&nbsp;RM&nbsp;200</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></li>
       <li><a href="#plan"><h2 data-t="w3h">Rancangan anda sendiri</h2><span class="who" data-t="w3p">Hantar jadual perjalanan anda dan kami kira harganya.</span><span class="from" data-t="w3f">harga di WhatsApp</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></li>
     </ul>
   </div>
@@ -188,13 +188,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:space-betw
 
 <script>
 const WA="77783138201";
+// Ringgit shown beside dollars, for comparison only. 1 US dollar = this many ringgit.
+const RM_RATE=4.08;
+const rm=u=>"≈\u00a0RM\u00a0"+(Math.round(u*RM_RATE/10)*10).toLocaleString("en-US");
 // The two "from" prices on the first screen. Keep them equal to the lowest prices on private.html and shared.html.
 const FROM_PRIVATE=395, FROM_SEAT=49;
 const T={en:{
 h1:"Muslim-friendly tours in Almaty",
 heroP:"King Wings Travel is a tour company in Almaty for guests from Malaysia. Choose how you want to travel.",
-w1h:"Private tour",w1p:"4, 5 or 6 days for 2 to 8 guests: hotel, your own car and guide.",w1f:`from USD ${FROM_PRIVATE} per person`,
-w2h:"Shared tour to the lakes",w2p:"A seat on a group bus to Kolsai, Kaindy and Charyn, 1 or 2 days.",w2f:`from USD ${FROM_SEAT} per seat`,
+w1h:"Private tour",w1p:"4, 5 or 6 days for 2 to 8 guests: hotel, your own car and guide.",w1f:`from USD ${FROM_PRIVATE} per person · ${rm(FROM_PRIVATE)}`,
+w2h:"Shared tour to the lakes",w2p:"A seat on a group bus to Kolsai, Kaindy and Charyn, 1 or 2 days.",w2f:`from USD ${FROM_SEAT} per seat · ${rm(FROM_SEAT)}`,
 w3h:"Your own plan",w3p:"Send us your itinerary and we price it.",w3f:"price on WhatsApp",
 pH:"Your own plan, priced by us",pLead:"Have an itinerary from ChatGPT, a travel blog or a friend? Send it as it is.",
 p1h:"Paste your plan",p1p:"Send the text on WhatsApp with your dates and the number of guests.",
@@ -212,8 +215,8 @@ waPlan:"Hello King Wings Travel. Please price my own plan for Almaty.\nDates: \n
 },ms:{
 h1:"Lawatan mesra Muslim di Almaty",
 heroP:"King Wings Travel ialah syarikat pelancongan di Almaty untuk tetamu dari Malaysia. Pilih cara anda mahu melancong.",
-w1h:"Lawatan persendirian",w1p:"4, 5 atau 6 hari untuk 2 hingga 8 tetamu: hotel, kereta dan pemandu pelancong sendiri.",w1f:`dari USD ${FROM_PRIVATE} seorang`,
-w2h:"Lawatan berkumpulan ke tasik",w2p:"Satu tempat duduk dalam bas pelancong ke Kolsai, Kaindy dan Charyn, 1 atau 2 hari.",w2f:`dari USD ${FROM_SEAT} setiap tempat duduk`,
+w1h:"Lawatan persendirian",w1p:"4, 5 atau 6 hari untuk 2 hingga 8 tetamu: hotel, kereta dan pemandu pelancong sendiri.",w1f:`dari USD ${FROM_PRIVATE} seorang · ${rm(FROM_PRIVATE)}`,
+w2h:"Lawatan berkumpulan ke tasik",w2p:"Satu tempat duduk dalam bas pelancong ke Kolsai, Kaindy dan Charyn, 1 atau 2 hari.",w2f:`dari USD ${FROM_SEAT} setiap tempat duduk · ${rm(FROM_SEAT)}`,
 w3h:"Rancangan anda sendiri",w3p:"Hantar jadual perjalanan anda dan kami kira harganya.",w3f:"harga di WhatsApp",
 pH:"Rancangan anda sendiri, kami kira harganya",pLead:"Ada jadual perjalanan daripada ChatGPT, blog pelancongan atau rakan? Hantar seadanya.",
 p1h:"Tampal rancangan anda",p1p:"Hantar teksnya di WhatsApp bersama tarikh dan bilangan tetamu.",

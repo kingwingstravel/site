@@ -170,8 +170,8 @@ legend,.lbl{display:block;font-weight:600;margin-bottom:6px;padding:0}
         <p class="dstat" id="dstat" aria-live="polite">Bertolak setiap Selasa, Khamis, Sabtu dan Ahad.</p>
       </div>
       <div class="sum" aria-live="polite">
-        <div><div class="big" id="pp">USD 49</div><small data-t="perS">setiap tempat duduk</small></div>
-        <div class="tot"><span data-t="totL">Jumlah</span><b id="tot">USD 98</b></div>
+        <div><div class="big" id="pp">USD 49</div><small id="perS">≈&nbsp;RM&nbsp;200 · setiap tempat duduk</small></div>
+        <div class="tot"><span data-t="totL">Jumlah</span><b id="tot">USD 98 · ≈&nbsp;RM&nbsp;400</b></div>
         <a class="btn btn-main" data-wa="calc" href="https://wa.me/77783138201?text=Salam%20King%20Wings%20Travel.%20Sila%20tempah%20tempat%20duduk%20untuk%20lawatan%20berkumpulan%3A%0ALawatan%3A%20Kolsai%2C%20Kaindy%20dan%20Charyn%2C%201%20hari%0ATempat%20duduk%3A%202%0ATarikh%3A%20belum%20dipilih%0AHarga%20di%20laman%20anda%3A%20USD%2049%20setiap%20tempat%20duduk%0AHotel%20saya%20di%20Almaty%3A%20" data-t="btnSend" target="_blank" rel="noopener">Hantar permintaan di WhatsApp</a>
       </div>
       <p class="note" data-t="pNote">Untuk 7 tempat duduk atau lebih, tanya kami harganya. Tiket penerbangan dan hotel anda di Almaty tidak termasuk.</p>
@@ -274,6 +274,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:space-betw
 
 <script>
 const WA="77783138201";
+// Ringgit shown beside dollars, for comparison only. 1 US dollar = this many ringgit.
+const RM_RATE=4.08;
+const rm=u=>"≈\u00a0RM\u00a0"+(Math.round(u*RM_RATE/10)*10).toLocaleString("en-US");
 // Price in USD per seat. Change the numbers here only.
 const PRICE={1:49,2:89};
 // Departure weekdays: 0 Sunday, 1 Monday, 2 Tuesday, 3 Wednesday, 4 Thursday, 5 Friday, 6 Saturday.
@@ -395,7 +398,8 @@ function draw(){
   else{const n=nextDeparture(S.date,S.tour); st.append(t.dateNo(nice(S.date,S.lang))); const b=document.createElement("button"); b.type="button"; b.textContent=nice(n,S.lang); b.addEventListener("click",()=>{S.date=n; draw()}); st.append(b)}
   const p=PRICE[S.tour];
   $("#pp").textContent="USD "+p;
-  $("#tot").textContent="USD "+(p*S.pax).toLocaleString("en-US");
+  $("#tot").textContent="USD "+(p*S.pax).toLocaleString("en-US")+" · "+rm(p*S.pax);
+  $("#perS").textContent=rm(p)+" · "+t.perS;
   $("#incl").innerHTML=t.incl[S.tour].map(x=>`<li>${CHECK}<span>${x}</span></li>`).join("");
   $$("[data-tab]").forEach(b=>b.setAttribute("aria-selected",+b.dataset.tab===S.tab));
   $("#dayList").innerHTML=t.days[S.tab].map(([h,x])=>`<li><b>${h}</b><span>${x}</span></li>`).join("");

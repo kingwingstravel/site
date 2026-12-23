@@ -136,6 +136,7 @@ legend{font-weight:600;margin-bottom:6px;padding:0}
 .sum .tot b{display:block;color:var(--ink);font-size:20px}
 .sum .btn{grid-column:1/-1;margin-top:14px}
 .note{color:var(--soft);font-size:15px;margin-top:14px}
+.hname{color:var(--soft);font-weight:400}
 .pside .photo{aspect-ratio:4/3}
 .incl{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:9px}
 .incl li{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start}
@@ -165,7 +166,7 @@ legend{font-weight:600;margin-bottom:6px;padding:0}
         </div>
       </fieldset>
       <fieldset>
-        <legend data-t="fHotel">Hotel</legend>
+        <legend><span data-t="fHotel">Hotel</span><span class="hname" id="hotelName"></span></legend>
         <div class="opts">
           <label><input type="radio" name="hotel" id="hotel3" value="3" checked><span data-t="h3">3-star</span></label>
           <label><input type="radio" name="hotel" id="hotel4" value="4"><span data-t="h4">4-star</span></label>
@@ -190,7 +191,7 @@ legend{font-weight:600;margin-bottom:6px;padding:0}
         <div class="tot"><span data-t="totL">Total for your party</span><b id="tot"></b></div>
         <a class="btn btn-main" data-wa="calc" href="#" data-t="btnSend">Send request on WhatsApp</a>
       </div>
-      <p class="note" data-t="pNote">Land tour only. Flights are not included. For 3, 5 or 7 guests, ask us for the price.</p>
+      <p class="note" data-t="pNote">Land tour only, flights not included. For 3, 5 or 7 guests, ask us. Children 2–5 without a bed pay 50%, children 6–11 with a bed 75%.</p>
     </div>
     <div class="pside">
       <div class="photo"><img src="img/lift.webp" srcset="img/lift-640.webp 640w, img/lift.webp 720w" sizes="(max-width:900px) 100vw, 60vw" width="720" height="540" loading="lazy" alt="Guests on the Shymbulak chairlift in snow"></div>
@@ -348,6 +349,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:space-betw
 
 <script>
 const WA="77783138201";
+// Ringgit shown beside dollars, for comparison only. 1 US dollar = this many ringgit.
+const RM_RATE=4.08;
+const rm=u=>"≈\u00a0RM\u00a0"+(Math.round(u*RM_RATE/10)*10).toLocaleString("en-US");
+// Hotel names shown under the hotel choice.
+const HOTEL={3:"Mildom Premium",4:"Renion City Hotel"};
 // Prices in USD per person. Order of guests: 2, 4, 6, 8. Change the numbers here only.
 const PRICE={3:{4:[530,395,385,350],5:[790,565,550,490],6:[905,645,630,565]},
              4:{4:[595,460,450,415],5:[855,630,615,555],6:[990,730,720,650]}};
@@ -377,8 +383,8 @@ btnPrice:"Get my price",btnWa:"Ask on WhatsApp",btnSend:"Send request on WhatsAp
 pH:"Prices per person",fTour:"Tour",fPax:"Guests",fHotel:"Hotel",fDin:"Dinners in Almaty",
 t4:"4 days",t5:"5 days",t6:"6 days",h3:"3-star",h4:"4-star",d0:"On my own",
 din:n=>`Add ${n} dinners, USD ${DINNER[S.tour]}`,
-perP:"per person, twin room",plusGuide:" + Malay-speaking guide, price on request",fGuide:"Guide",g0:"English-speaking",g1:"Malay-speaking, extra cost",totL:"Total for your party",
-pNote:"Land tour only. Flights are not included. For 3, 5 or 7 guests, ask us for the price.",
+perP:"per person, twin room",orSimilar:" or similar",plusGuide:" + Malay-speaking guide, price on request",fGuide:"Guide",g0:"English-speaking",g1:"Malay-speaking, extra cost",totL:"Total for your party",
+pNote:"Land tour only, flights not included. For 3, 5 or 7 guests, ask us. Children 2–5 without a bed pay 50%, children 6–11 with a bed 75%.",
 incl:s=>[`${s.tour-1} nights in a ${s.hotel}-star hotel with breakfast`+(s.tour>4?", one of them in a village guesthouse near Kolsai":""),
  s.pax<=4?"Private car with an English-speaking driver-guide":"Private minibus with a driver and an English-speaking guide",
  "Airport pick-up and drop-off","Cable car tickets: Shymbulak and Kok-Tobe"+(s.tour>4?", national park fees":"")+(s.tour>4?", 4x4 ride to Kaindy Lake":""),
@@ -435,8 +441,8 @@ btnPrice:"Dapatkan harga saya",btnWa:"Tanya di WhatsApp",btnSend:"Hantar permint
 pH:"Harga seorang",fTour:"Lawatan",fPax:"Bilangan tetamu",fHotel:"Hotel",fDin:"Makan malam di Almaty",
 t4:"4 hari",t5:"5 hari",t6:"6 hari",h3:"3 bintang",h4:"4 bintang",d0:"Urus sendiri",
 din:n=>`Tambah ${n} makan malam, USD ${DINNER[S.tour]}`,
-perP:"seorang, bilik twin",plusGuide:" + pemandu pelancong berbahasa Melayu, harga atas permintaan",fGuide:"Pemandu pelancong",g0:"Berbahasa Inggeris",g1:"Berbahasa Melayu, bayaran tambahan",totL:"Jumlah untuk kumpulan anda",
-pNote:"Pakej darat sahaja. Tiket penerbangan tidak termasuk. Untuk 3, 5 atau 7 tetamu, tanya kami harganya.",
+perP:"seorang, bilik twin",orSimilar:" atau setaraf",plusGuide:" + pemandu pelancong berbahasa Melayu, harga atas permintaan",fGuide:"Pemandu pelancong",g0:"Berbahasa Inggeris",g1:"Berbahasa Melayu, bayaran tambahan",totL:"Jumlah untuk kumpulan anda",
+pNote:"Pakej darat sahaja, tanpa tiket penerbangan. 3, 5 atau 7 tetamu: tanya kami. Kanak-kanak 2–5 tahun tanpa katil 50%, 6–11 tahun dengan katil 75%.",
 incl:s=>[`${s.tour-1} malam di hotel ${s.hotel} bintang dengan sarapan`+(s.tour>4?", satu malam di rumah tamu kampung berhampiran Kolsai":""),
  s.pax<=4?"Kereta persendirian dengan pemandu merangkap pemandu pelancong berbahasa Inggeris":"Van persendirian dengan pemandu dan pemandu pelancong berbahasa Inggeris",
  "Jemputan dan hantaran lapangan terbang","Tiket kereta kabel: Shymbulak dan Kok-Tobe"+(s.tour>4?", bayaran taman negara":"")+(s.tour>4?", pacuan empat roda ke Tasik Kaindy":""),
@@ -501,8 +507,9 @@ function draw(){
   $("#dinLabel").textContent=t.din(DIN_N[S.tour]);
   const p=pp(S);
   $("#pp").textContent="USD "+p.toLocaleString("en-US");
-  $("#tot").textContent="USD "+(p*S.pax).toLocaleString("en-US");
-  $("#perP").textContent=t.perP+(S.guide?t.plusGuide:"");
+  $("#tot").textContent="USD "+(p*S.pax).toLocaleString("en-US")+" · "+rm(p*S.pax);
+  $("#perP").textContent=rm(p)+" · "+t.perP+(S.guide?t.plusGuide:"");
+  $("#hotelName").textContent=" · "+HOTEL[S.hotel]+t.orSimilar;
   $("#incl").innerHTML=t.incl(S).map(x=>`<li>${CHECK}<span>${x}</span></li>`).join("");
   $$("[data-tab]").forEach(b=>b.setAttribute("aria-selected",+b.dataset.tab===S.tab));
   $("#dayList").innerHTML=t.days[S.tab].map((x,i)=>`<li><b>${t.day} ${i+1}</b><span>${x}</span></li>`).join("");
