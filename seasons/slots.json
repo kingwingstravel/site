@@ -1,0 +1,32 @@
+{
+  "note": "Photos that change with the season. Each slot is one photo on the site. If seasons/<season>/<id>.jpg exists, the robot makes the listed files from it at exactly these sizes. If not, the usual photo from img/ stays. Seasons: spring from 20 March, summer from 20 June, autumn from 20 September, winter from 20 December (Almaty time).",
+  "slots": [
+    {"id":"h-family","ru":"Главная: первый экран","shape":"вертикальное или горизонтальное, люди по центру","out":[["img/h-family.webp",1000,1333],["img/h-family-m.webp",780,299]],
+     "alt":[["A family of four guests standing together in a snow-covered park in Almaty","Guests of King Wings Travel in an Almaty park"]]},
+    {"id":"h-road","ru":"Главная: фото у блока «Свой план»","shape":"горизонтальное","out":[["img/h-road.webp",1000,750],["img/h-road-640.webp",640,480]],
+     "alt":[["A mountain road above Almaty between trees white with frost","A mountain road above Almaty"]]},
+    {"id":"h-guest","ru":"Главная: фото у WhatsApp","shape":"горизонтальное","out":[["img/h-guest.webp",1000,750],["img/h-guest-640.webp",640,480]],
+     "alt":[["A smiling guest in a snowy Almaty park with a pigeon sitting on his fur hat","A smiling King Wings Travel guest in Almaty"]]},
+    {"id":"og","ru":"Картинка при пересылке ссылки","shape":"горизонтальное","out":[["og.jpg",1200,630]],"alt":[]},
+    {"id":"hero","ru":"Частный тур: первый экран","shape":"горизонтальное, люди слева или по центру","out":[["img/hero.webp",1600,900],["img/hero-800.webp",800,450]],
+     "alt":[["A family from Malaysia among snow-covered firs in the mountains above Almaty","Guests of King Wings Travel in the mountains above Almaty"]]},
+    {"id":"lift","ru":"Частный тур: Шымбулак","shape":"горизонтальное","out":[["img/lift.webp",720,540],["img/lift-640.webp",640,480]],
+     "alt":[["Guests on the Shymbulak chairlift in snow","Guests on the Shymbulak chairlift"]]},
+    {"id":"park","ru":"Частный тур: программа 4 дня (город)","shape":"горизонтальное","out":[["img/park.webp",1000,750]],
+     "alt":[["A family of four among snow-covered firs in an Almaty park","A family of guests in an Almaty park"],["Keluarga berempat di antara pokok fir bersalji di taman Almaty","Keluarga tetamu di taman Almaty"]]},
+    {"id":"charyn","ru":"Частный тур: программа 5 дней (Чарын)","shape":"горизонтальное","out":[["img/charyn.webp",1200,675]],
+     "alt":[["Three guests on the rim of Charyn Canyon in winter","Guests on the rim of Charyn Canyon"],["Tiga tetamu di tepi Charyn Canyon pada musim sejuk","Tetamu di tepi Charyn Canyon"]]},
+    {"id":"kolsai","ru":"Частный тур: программа 6 дней (Кольсай)","shape":"вертикальное","out":[["img/kolsai.webp",800,1422]],"alt":[]},
+    {"id":"arrive","ru":"Частный тур: встреча гостей","shape":"горизонтальное","out":[["img/arrive.webp",1000,750],["img/arrive-640.webp",640,480]],
+     "alt":[["A guide helping a child out of the minibus as the first snow falls in Almaty","A King Wings Travel guide meeting guests in Almaty"]]},
+    {"id":"family","ru":"Частный тур: фото у контакта","shape":"горизонтальное","out":[["img/family.webp",1000,562],["img/family-640.webp",640,360]],"alt":[]},
+    {"id":"s-hero","ru":"Сборный тур: первый экран","shape":"горизонтальное","out":[["img/s-hero.webp",1600,900],["img/s-hero-800.webp",800,450]],
+     "alt":[["A group of guests on the snow-covered viewing deck at Kolsai Lake","A group of guests on the viewing deck at Kolsai Lake"]]},
+    {"id":"s-charyn","ru":"Сборный тур: Чарын","shape":"горизонтальное","out":[["img/s-charyn.webp",1000,750],["img/s-charyn-640.webp",640,480]],
+     "alt":[["A tour group in front of the Charyn Canyon entrance sign in winter","A tour group in front of the Charyn Canyon entrance sign"]]},
+    {"id":"s-horse","ru":"Сборный тур: Кольсай","shape":"вертикальное","out":[["img/s-horse.webp",800,1000],["img/s-horse-640.webp",640,800]],
+     "alt":[["Two guests on horses above Kolsai Lake on a clear winter day","Guests on horses above Kolsai Lake"]]},
+    {"id":"s-group","ru":"Сборный тур: фото у WhatsApp","shape":"вертикальное","out":[["img/s-group.webp",800,1000],["img/s-group-640.webp",640,800]],
+     "alt":[["A tour group standing in the snow with the Kolsai mountains behind them","A tour group with the Kolsai mountains behind them"]]}
+  ]
+}

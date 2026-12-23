@@ -67,6 +67,21 @@ textarea.t.ch{border-color:var(--gold);background:#fffaf0}textarea.t.err{border-
 .days label{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;cursor:pointer;font-weight:600;font-size:15.5px;user-select:none}
 .days input{width:18px;height:18px;accent-color:var(--navy)}
 .days label:has(input:checked){background:#e9edf8;border-color:var(--navy)}
+.seas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:4px 0 6px}
+@media(max-width:700px){.seas{grid-template-columns:1fr 1fr}}
+.seas .btn{padding:10px 14px;font-size:16px}
+.seas .btn small{display:block;font-weight:500;font-size:13px;color:var(--soft);margin-top:2px}
+.seas .btn[aria-pressed="true"]{background:#e9edf8;border-color:var(--navy)}
+.slot{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line);align-items:start}
+.slot img{width:96px;height:96px;object-fit:cover;border-radius:10px;background:#e8edf3;display:block}
+.slot img.usual{filter:grayscale(1);opacity:.55}
+.slot b{display:block;font-weight:600}
+.slot small{display:block;color:var(--soft);font-size:15px}
+.slot small.has{color:var(--ok);font-weight:600}
+.slot .acts{margin-top:10px}
+.slot .btn{padding:10px 14px;min-height:44px;font-size:16px;display:inline-flex;align-items:center}
+.slot input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
+.slot label.btn:focus-within{outline:3px solid var(--gold);outline-offset:2px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:420px}
 .two label,.one label{display:block;font-size:15px;color:var(--soft);font-weight:600;margin-bottom:4px}
 .savebar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 24px rgba(26,31,71,.1);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:none;z-index:5}
@@ -158,8 +173,14 @@ ol{margin:6px 0 0;padding-left:22px;line-height:1.7}
   </section>
 
   <section class="card">
+    <h2>Фото по сезонам</h2>
+    <p class="lead" id="seaLead">Робот сам меняет фото на сайте по сезону.</p>
+    <div class="seas" id="seaTabs" role="group" aria-label="Сезон"></div>
+    <div id="seaBox"><div class="skel"></div><div class="skel"></div></div>
+  </section>
+  <section class="card">
     <h2>Тексты и фото</h2>
-    <p class="lead">Остальные тексты на страницах и фото через пульт не меняются: это правка самих файлов сайта. Как это сделать, написано в файле README в хранилище и в «Паспорте проекта» на Google Диске.</p>
+    <p class="lead">Остальные тексты на страницах и обычные (не сезонные) фото через пульт не меняются: это правка самих файлов сайта. Как это сделать, написано в файле README в хранилище и в «Паспорте проекта» на Google Диске.</p>
     <div class="acts"><a class="btn" href="https://github.com/kingwingstravel/site" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">Файлы сайта в GitHub</a><button class="btn warn" id="keyDrop" hidden>Убрать ключ с этого устройства</button></div>
   </section>
 </main>
@@ -270,7 +291,7 @@ function setHidden(src,hide){
 }
 async function commit(files,message){
   const ref=await gh("/git/ref/heads/"+BRANCH), base=ref.object.sha, c0=await gh("/git/commits/"+base), tree=[];
-  for(const n of Object.keys(files)){const b=await gh("/git/blobs",{method:"POST",body:{content:files[n],encoding:"utf-8"}}); tree.push({path:n,mode:"100644",type:"blob",sha:b.sha})}
+  for(const n of Object.keys(files)){const v=files[n]; if(v===null){tree.push({path:n,mode:"100644",type:"blob",sha:null}); continue} const b=await gh("/git/blobs",{method:"POST",body:typeof v==="string"?{content:v,encoding:"utf-8"}:{content:v.b64,encoding:"base64"}}); tree.push({path:n,mode:"100644",type:"blob",sha:b.sha})}
   const t=await gh("/git/trees",{method:"POST",body:{base_tree:c0.tree.sha,tree}});
   const c=await gh("/git/commits",{method:"POST",body:{message,tree:t.sha,parents:[base]}});
   await gh("/git/refs/heads/"+BRANCH,{method:"PATCH",body:{sha:c.sha}});
@@ -328,6 +349,7 @@ async function load(){
   const ref=await gh("/git/ref/heads/"+BRANCH), sha=ref.object.sha;
   const got=await Promise.all(FILES.map(n=>gh("/contents/"+n+"?ref="+sha,{raw:true})));
   SRC={}; FILES.forEach((n,i)=>SRC[n]=got[i]); CUR=parse(SRC); drawForms(); $("#savebar").classList.remove("on");
+  try{const [sl,tr]=await Promise.all([gh("/contents/seasons/slots.json?ref="+sha,{raw:true}),gh("/git/trees/"+sha+"?recursive=1")]); SLOTS=JSON.parse(sl).slots; HAVE=new Set(tr.tree.map(x=>x.path).filter(x=>x.startsWith("seasons/"))); HEADSHA=sha; SEAERR=""}catch(e){SLOTS=[]; SEAERR=e.message||String(e)} drawSeasons();
 }
 function needKey(){if(KEY) return false; $("#keyCard").hidden=false; $("#keyCard").scrollIntoView({behavior:"smooth"}); $("#keyIn").focus(); msg("Чтобы сохранять, сначала вставьте ключ.","wait"); return true}
 async function act(fn,done){
@@ -346,6 +368,48 @@ $("#keySave").onclick=async()=>{const k=$("#keyIn").value.trim(); if(!k) return;
   catch(e){KEY=""; msg(e.message,"bad")}};
 $("#keyDrop").onclick=()=>{if(!confirm("Убрать ключ с этого устройства? Пульт перестанет сохранять, пока не вставите ключ снова.")) return; KEY=""; try{localStorage.removeItem("kwSiteKey")}catch(e){} $("#keyDrop").hidden=true; $("#keyCard").hidden=false; msg("Ключ убран с этого устройства.","ok")};
 window.addEventListener("beforeunload",e=>{if($("#savebar").classList.contains("on")&&!busy){e.preventDefault(); e.returnValue=""}});
+
+/* ---------- фото по сезонам ---------- */
+const SEAS=[["spring","Весна","с 20 марта","весны","20 марта"],["summer","Лето","с 20 июня","лета","20 июня"],["autumn","Осень","с 20 сентября","осени","20 сентября"],["winter","Зима","с 20 декабря","зимы","20 декабря"]];
+const seasonNow=()=>{const d=new Date(Date.now()+5*3600e3),k=(d.getUTCMonth()+1)*100+d.getUTCDate(); return k>=320&&k<620?"spring":k>=620&&k<920?"summer":k>=920&&k<1220?"autumn":"winter"};
+let SLOTS=[], HAVE=new Set(), HEADSHA="", SEAERR="", SEA=null;
+function drawSeasons(){
+  const now=seasonNow(), ni=SEAS.findIndex(x=>x[0]===now), next=SEAS[(ni+1)%4]; if(!SEA) SEA=next[0];
+  $("#seaLead").textContent=`Сейчас на сайте: ${SEAS[ni][1].toLowerCase()}. ${next[4]} робот сам поставит фото для ${next[3]}, если они загружены. Если для сезона своего фото нет, остаётся обычное фото, сайт не ломается.`;
+  if(!SLOTS.length){$("#seaTabs").innerHTML=""; $("#seaBox").innerHTML=`<p class="lead">Список сезонных фото не прочитан${SEAERR?": "+esc(SEAERR):""}. Нажмите «Проверить ещё раз».</p>`; return}
+  const cnt=k=>SLOTS.filter(s=>HAVE.has(`seasons/${k}/${s.id}.jpg`)).length;
+  $("#seaTabs").innerHTML=SEAS.map(([k,n,from])=>`<button class="btn" type="button" data-sea="${k}" aria-pressed="${k===SEA}">${n}${k===now?" · сейчас":""}<small>${from} · фото ${cnt(k)} из ${SLOTS.length}</small></button>`).join("");
+  const sn=SEAS.find(x=>x[0]===SEA);
+  $("#seaBox").innerHTML=SLOTS.map(s=>{const path=`seasons/${SEA}/${s.id}.jpg`, has=HAVE.has(path), [f,w,h]=s.out[0];
+    return `<div class="slot"><img ${has?"":'class="usual"'} loading="lazy" width="96" height="96" alt="" src="${has?`https://raw.githubusercontent.com/${OWNER}/${REPO}/${HEADSHA}/${path}`:"../"+f}">
+    <div><b>${esc(s.ru)}</b><small class="${has?"has":""}">${has?`Своё фото для ${sn[3]} загружено`:`Своего фото для ${sn[3]} нет: останется обычное`}</small><small>Нужно фото: ${esc(s.shape)}, не меньше ${w}×${h}</small>
+    <div class="acts"><label class="btn"><input type="file" accept="image/*" data-up="${s.id}">${has?"Заменить фото":"Загрузить фото"}</label>${has?`<button class="btn warn" type="button" data-rm="${s.id}">Убрать</button>`:""}</div></div></div>`}).join("");
+}
+async function toJpeg(file,w0,h0){
+  const url=URL.createObjectURL(file), im=new Image(); im.src=url;
+  try{await im.decode()}catch(e){URL.revokeObjectURL(url); throw new Error("Этот файл не открылся как фото. Нужен снимок JPG, PNG или WebP.")}
+  const w=im.naturalWidth, h=im.naturalHeight;
+  if(Math.max(w0/w,h0/h)>1.3){URL.revokeObjectURL(url); throw new Error(`Фото слишком маленькое: ${w}×${h}. Нужно не меньше ${w0}×${h0}, иначе на сайте оно будет мутным.`)}
+  const k=Math.min(1,2200/Math.max(w,h)), c=document.createElement("canvas"); c.width=Math.round(w*k); c.height=Math.round(h*k);
+  c.getContext("2d").drawImage(im,0,0,c.width,c.height); URL.revokeObjectURL(url);
+  const blob=await new Promise(r=>c.toBlob(r,"image/jpeg",.88)); if(!blob) throw new Error("Телефон не смог подготовить фото. Попробуйте другое.");
+  const data=await new Promise((r,j)=>{const fr=new FileReader(); fr.onload=()=>r(fr.result); fr.onerror=j; fr.readAsDataURL(blob)});
+  return String(data).split(",")[1];
+}
+const seaWhen=()=>SEA===seasonNow()?"Появится на сайте через 3–4 минуты.":`Робот поставит его на сайт ${SEAS.find(x=>x[0]===SEA)[4]}.`;
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-sea]"); if(t){SEA=t.dataset.sea; drawSeasons(); return}
+  const r=e.target.closest("[data-rm]"); if(r){const s=SLOTS.find(x=>x.id===r.dataset.rm), path=`seasons/${SEA}/${s.id}.jpg`;
+    if(confirm(`Убрать своё фото «${s.ru}» для ${SEAS.find(x=>x[0]===SEA)[3]}?\n\nНа сайте в этот сезон останется обычное фото.`)) act(async()=>{await commit({[path]:null},"Пульт: сезонное фото убрано ("+path+")"); HAVE.delete(path); drawSeasons()},"Фото убрано. В этот сезон будет обычное фото.")}
+});
+document.addEventListener("change",async e=>{
+  const i=e.target.closest("[data-up]"); if(!i||!i.files[0]) return; const file=i.files[0]; i.value="";
+  if(busy||needKey()) return;
+  const s=SLOTS.find(x=>x.id===i.dataset.up), path=`seasons/${SEA}/${s.id}.jpg`, big=s.out[0]; let b64;
+  msg("Готовлю фото…","wait");
+  try{b64=await toJpeg(file,big[1],big[2])}catch(err){msg(err.message||String(err),"bad"); return}
+  act(async()=>{await commit({[path]:{b64}},"Пульт: сезонное фото ("+path+")"); HAVE.add(path); drawSeasons()},"Фото сохранено. "+seaWhen());
+});
 
 /* ---------- контроль ---------- */
 const ago=d=>{const m=Math.round((Date.now()-new Date(d))/60000); return m<2?"только что":m<60?m+" мин назад":m<1440?Math.round(m/60)+" ч назад":Math.round(m/1440)+" дн назад"};
@@ -369,6 +433,13 @@ async function checks(){
   try{const r=await gh("/actions/runs?per_page=5&branch="+BRANCH), run=(r.workflow_runs||[]).find(x=>x.name==="Publish site");
     if(run){const good=run.conclusion==="success", going=run.status!=="completed"; add(going?"wait":good?"ok":"bad",going?"Робот публикует сайт":good?"Последняя публикация прошла":"Последняя публикация не удалась",(going?"Началось ":"Было ")+ago(run.updated_at)+"."+(good||going?"":" Сохраните ещё раз. Если не поможет, покажите эту строку программисту."))}}
   catch(e){add("wait","Не удалось спросить робота GitHub",e.message)}
+  try{const r=await fetch("../season.json?v="+Date.now(),{cache:"no-store"});
+    if(r.ok){const j=await r.json(), days=Math.round((Date.now()-new Date(j.checked))/864e5), nm=((SEAS.find(x=>x[0]===j.season)||[])[1]||j.season).toLowerCase();
+      if(days>3) add("bad","Робот сезонных фото не работал "+days+" дн","Нажмите «Сохранить на сайт» в любом разделе: публикация запустит его. Если повторится, откройте GitHub, раздел Actions, и включите «Publish site».");
+      else add("ok","Фото по сезону: "+nm,"Робот проверял "+ago(j.checked)+". Своих сезонных фото сейчас на сайте: "+j.applied.length+".");
+      if(j.failed.length) add("bad","Сезонное фото не подошло, стоит обычное",j.failed.join("; "))}
+    else add("wait","Робот сезонных фото ещё не запускался","Строка появится после следующей публикации.")}
+  catch(e){}
   box.innerHTML=rows.join("");
 }
 $("#recheck").onclick=async()=>{$("#checks").innerHTML='<div class="skel"></div><div class="skel"></div>'; try{await load()}catch(e){msg(e.message,"bad")} checks()};
