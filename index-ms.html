@@ -28,7 +28,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1A1F47">
 <link rel="preload" as="image" href="img/h-hero.webp" imagesrcset="img/h-hero-800.webp 800w, img/h-hero.webp 1400w" imagesizes="(max-width:900px) 100vw, 50vw" fetchpriority="high">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TravelAgency", "@id": "https://kingwingstravel.com/#company", "name": "King Wings Travel", "url": "https://kingwingstravel.com/", "logo": "https://kingwingstravel.com/icon-512.png", "image": "https://kingwingstravel.com/og.jpg", "telephone": "+77783138201", "address": {"@type": "PostalAddress", "addressLocality": "Almaty", "addressCountry": "KZ"}, "areaServed": {"@type": "City", "name": "Almaty"}, "availableLanguage": ["en", "ms"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TravelAgency", "@id": "https://kingwingstravel.com/#company", "name": "King Wings Travel", "url": "https://kingwingstravel.com/", "logo": "https://kingwingstravel.com/icon-512.png", "image": "https://kingwingstravel.com/og.jpg", "telephone": "+77783138201", "address": {"@type": "PostalAddress", "addressLocality": "Almaty", "addressCountry": "KZ"}, "areaServed": {"@type": "City", "name": "Almaty"}, "availableLanguage": ["en", "ms"], "sameAs": ["https://www.instagram.com/king_wings_travel/", "https://www.tiktok.com/@kingwingstravel"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
@@ -100,7 +100,7 @@ a{color:inherit}
   <img src="img/h-hero.webp" srcset="img/h-hero-800.webp 800w, img/h-hero.webp 1400w" sizes="(max-width:900px) 100vw, 50vw" width="1400" height="1050" alt="A family laughing together on a bench in a snow-covered Almaty park" fetchpriority="high">
   <div class="txt">
     <h1 data-t="h1">Lawatan mesra Muslim di Almaty</h1>
-    <p class="lead" data-t="heroP">King Wings Travel ialah syarikat pelancongan di Almaty untuk tetamu dari Malaysia. Pilih cara anda mahu melancong.</p>
+    <p class="lead" data-t="heroP">King Wings Travel ialah syarikat pelancongan di Almaty untuk tetamu dari Malaysia. Bayar 30% untuk tempah, bakinya semasa tiba.</p>
     <ul class="ways">
       <li><a href="private-ms.html"><h2 data-t="w1h">Lawatan persendirian</h2><span class="who" data-t="w1p">4, 5 atau 6 hari untuk 2 hingga 8 tetamu: hotel, kereta dan pemandu pelancong sendiri.</span><span class="from" data-t="w1f">dari USD 395 seorang · ≈&nbsp;RM&nbsp;1,610</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></li>
       <li><a href="shared-ms.html"><h2 data-t="w2h">Lawatan berkumpulan ke tasik</h2><span class="who" data-t="w2p">Satu tempat duduk dalam bas pelancong ke Kolsai, Kaindy dan Charyn, 1 atau 2 hari.</span><span class="from" data-t="w2f">dari USD 49 setiap tempat duduk · ≈&nbsp;RM&nbsp;200</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></li>
@@ -166,7 +166,10 @@ a{color:inherit}
 .cta2 .btn-line:hover{background:rgba(255,255,255,.14);transform:translateY(-2px)}
 .tel{margin-top:22px;font-weight:600;font-variant-numeric:tabular-nums}
 footer{background:var(--navy);color:#c9d2e6;font-size:15px;padding:26px 0;border-top:1px solid rgba(255,255,255,.16)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:space-between}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:space-between;align-items:center}
+footer .soc{display:flex;gap:6px}
+footer .soc a{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:10px 8px;min-height:44px;display:inline-flex;align-items:center}
+footer .soc a:hover{color:var(--gold)}
 @media(max-width:900px){.cgrid{grid-template-columns:1fr;gap:30px}.cta2 .btn{width:100%}}
 </style>
 <section class="sec" id="contact">
@@ -184,7 +187,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:space-betw
   </div>
 </section>
 </main>
-<footer><div class="wrap"><span>King Wings Travel, Almaty, Kazakhstan</span><span data-t="foot">Gambar: tetamu King Wings Travel, 2026</span></div></footer>
+<footer><div class="wrap"><span>King Wings Travel, Almaty, Kazakhstan</span><span class="soc"><a href="https://www.instagram.com/king_wings_travel/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@kingwingstravel" target="_blank" rel="noopener">TikTok</a></span><span data-t="foot">Gambar: tetamu King Wings Travel, 2026</span></div></footer>
 
 <script>
 const WA="77783138201";
@@ -195,7 +198,7 @@ const rm=u=>"≈\u00a0RM\u00a0"+(Math.round(u*RM_RATE/10)*10).toLocaleString("en
 const FROM_PRIVATE=395, FROM_SEAT=49;
 const T={en:{
 h1:"Muslim-friendly tours in Almaty",
-heroP:"King Wings Travel is a tour company in Almaty for guests from Malaysia. Choose how you want to travel.",
+heroP:"King Wings Travel is a tour company in Almaty for guests from Malaysia. Pay 30% to book, the rest when you arrive.",
 w1h:"Private tour",w1p:"4, 5 or 6 days for 2 to 8 guests: hotel, your own car and guide.",w1f:`from USD ${FROM_PRIVATE} per person · ${rm(FROM_PRIVATE)}`,
 w2h:"Shared tour to the lakes",w2p:"A seat on a group bus to Kolsai, Kaindy and Charyn, 1 or 2 days.",w2f:`from USD ${FROM_SEAT} per seat · ${rm(FROM_SEAT)}`,
 w3h:"Your own plan",w3p:"Send us your itinerary and we price it.",w3f:"price on WhatsApp",
@@ -214,7 +217,7 @@ waHello:"Hello King Wings Travel. I would like to ask about a tour in Almaty.",
 waPlan:"Hello King Wings Travel. Please price my own plan for Almaty.\nDates: \nGuests: \nMy plan: "
 },ms:{
 h1:"Lawatan mesra Muslim di Almaty",
-heroP:"King Wings Travel ialah syarikat pelancongan di Almaty untuk tetamu dari Malaysia. Pilih cara anda mahu melancong.",
+heroP:"King Wings Travel ialah syarikat pelancongan di Almaty untuk tetamu dari Malaysia. Bayar 30% untuk tempah, bakinya semasa tiba.",
 w1h:"Lawatan persendirian",w1p:"4, 5 atau 6 hari untuk 2 hingga 8 tetamu: hotel, kereta dan pemandu pelancong sendiri.",w1f:`dari USD ${FROM_PRIVATE} seorang · ${rm(FROM_PRIVATE)}`,
 w2h:"Lawatan berkumpulan ke tasik",w2p:"Satu tempat duduk dalam bas pelancong ke Kolsai, Kaindy dan Charyn, 1 atau 2 hari.",w2f:`dari USD ${FROM_SEAT} setiap tempat duduk · ${rm(FROM_SEAT)}`,
 w3h:"Rancangan anda sendiri",w3p:"Hantar jadual perjalanan anda dan kami kira harganya.",w3f:"harga di WhatsApp",
