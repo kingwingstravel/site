@@ -290,6 +290,7 @@ legend{font-weight:600;margin-bottom:6px;padding:0}
 .rv figure{margin:0;padding:22px 0 0;border-top:3px solid var(--gold);min-width:0}
 .rv blockquote{margin:0 0 16px;font:600 clamp(19px,1.55vw,22px)/1.32 "Bricolage Grotesque",sans-serif;letter-spacing:-.01em;color:var(--navy)}
 .rv figcaption{color:var(--soft);font-size:16px}
+.rv img{display:block;width:72px;height:72px;border-radius:12px;object-fit:cover;margin-bottom:16px}
 @media(max-width:1100px){.rv{grid-auto-flow:row;grid-template-columns:1fr 1fr;gap:30px 36px}}
 @media(max-width:700px){.rv{grid-template-columns:1fr;gap:26px}}
 </style>
@@ -366,6 +367,8 @@ const DINNER={4:60,5:60,6:80}, DIN_N={4:3,5:3,6:4};
 const DAYIMG={4:["img/park.webp","44% 50%",{en:"A family of four among snow-covered firs in an Almaty park",ms:"Keluarga berempat di antara pokok fir bersalji di taman Almaty"}],
  5:["img/charyn.webp","47% 50%",{en:"Three guests on the rim of Charyn Canyon in winter",ms:"Tiga tetamu di tepi Charyn Canyon pada musim sejuk"}],
  6:["img/kolsai.webp","50% 78%",{en:"A guest sitting above Kolsai Lake in the mountains",ms:"Seorang tetamu duduk di tepi Tasik Kolsai di pergunungan"}]};
+// Guest photos beside the reviews: English signature -> file in img/ (without .jpg). The panel rewrites this line.
+const RVIMG={"A guest at Shymbulak, 3,200&nbsp;m":"rv-shymbulak","Adiwoso, Almaty":"rv-adiwoso","Adit, Almaty":"rv-adit","Nammon and Bew from Thailand, Kaindy Lake":"rv-nammon"};
 const T={en:{
 navPrices:"Prices",navDays:"Day by day",navFood:"Food and prayer",navQ:"Questions",navShared:"Shared tour",
 rH:"Guest reviews",rP:"Said on video by guests from Indonesia and Thailand during their King Wings tours.",
@@ -522,7 +525,7 @@ function draw(){
   $$("[data-tab]").forEach(b=>b.setAttribute("aria-selected",+b.dataset.tab===S.tab));
   $("#dayList").innerHTML=t.days[S.tab].map((x,i)=>`<li><b>${t.day} ${i+1}</b><span>${x}</span></li>`).join("");
   {const d=DAYIMG[S.tab],im=$("#dayImg"); if(!im.src.endsWith(d[0])) im.src=d[0]; im.style.objectPosition=d[1]; im.alt=d[2][S.lang]}
-  $("#rv").innerHTML=t.rv.map(([q,w])=>`<figure><blockquote>${q}</blockquote><figcaption>${w}</figcaption></figure>`).join("");
+  $("#rv").innerHTML=t.rv.map(([q,w],i)=>{const im=RVIMG[(T.en.rv[i]||[])[1]]; return `<figure>${im?`<img src="img/${im}.jpg" width="96" height="96" loading="lazy" alt="">`:""}<blockquote>${q}</blockquote><figcaption>${w}</figcaption></figure>`}).join("");
   $("#qa").innerHTML=t.qa.map(([q,a])=>`<div><dt>${q}</dt><dd>${a}</dd></div>`).join("");
   $$("[data-wa]").forEach(a=>{const m=a.dataset.wa==="calc"?t.waCalc(S):t.waHello; a.href="https://wa.me/"+WA+"?text="+encodeURIComponent(m); a.target="_blank"; a.rel="noopener"});
 }

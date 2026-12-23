@@ -89,6 +89,10 @@ textarea.t.ch{border-color:var(--gold);background:#fffaf0}textarea.t.err{border-
 .colh{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:14px;font-weight:700;color:var(--soft);padding:8px 0 4px}
 .rvc{border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0;display:grid;gap:8px}
 .rvc b{font-size:15px}
+.rvph{display:flex;gap:12px;align-items:center}
+.rvph img,.rvph .no{width:72px;height:72px;border-radius:12px;object-fit:cover;background:#e8edf3;flex:none}
+.rvph input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
+.rvph label.btn{color:var(--ink);font-weight:600;display:inline-flex;align-items:center}
 .rvc label{font-size:14px;color:var(--soft);font-weight:600}
 .rvc .btn{justify-self:start;padding:10px 14px;min-height:44px;font-size:16px}
 @media(max-width:640px){.pair,.colh{grid-template-columns:1fr}.colh span:last-child{display:none}}
@@ -184,7 +188,7 @@ ol{margin:6px 0 0;padding-left:22px;line-height:1.7}
 
   <section class="card">
     <h2>Отзывы гостей</h2>
-    <p class="lead">Отзывы на главной и на странице частного тура. Помещается не больше четырёх: чтобы добавить новый, уберите один из старых. Пишите только настоящие слова гостей.</p>
+    <p class="lead">Отзывы на главной и на странице частного тура. Помещается не больше четырёх: чтобы добавить новый, уберите один из старых. Пишите только настоящие слова гостей. Фото гостя: лицо по центру снимка, пульт сам обрежет его в квадрат.</p>
     <div id="rvBox"><div class="skel"></div></div>
     <div class="acts"><button class="btn" type="button" id="rvAdd">Добавить отзыв</button></div>
   </section>
@@ -382,7 +386,7 @@ async function act(fn,done){
   catch(e){msg(e.message||String(e),"bad")}
   busy=false; $$("button").forEach(b=>b.disabled=false); changed();
 }
-$("#save").onclick=()=>{const {v,ok}=read(), xx=extraRead(); if(!ok||!xx.ok) return; act(async()=>{const files=build(extraApply(SRC,xx),v), ch={}; FILES.forEach(n=>{if(files[n]!==SRC[n]) ch[n]=files[n]}); if(Object.keys(ch).length) return commit(ch,"Пульт: цены, дни, отели, курс, номер, тексты или отзывы")},"Сохранено. Сайт обновится сам через 2–3 минуты, на английском и малайском.")};
+$("#save").onclick=()=>{const {v,ok}=read(), xx=extraRead(); if(!ok||!xx.ok) return; act(async()=>{const files=build(extraApply(SRC,xx),v), ch={}; FILES.forEach(n=>{if(files[n]!==SRC[n]) ch[n]=files[n]}); if(Object.keys(ch).length){const saved=await commit({...ch,...(xx.rv?xx.imgs:{})},"Пульт: цены, дни, отели, курс, номер, тексты или отзывы"); const back={}; FILES.forEach(n=>{if(n in saved) back[n]=saved[n]}); return back}},"Сохранено. Сайт обновится сам через 2–3 минуты, на английском и малайском.")};
 $("#cancel").onclick=()=>{drawForms(); $("#savebar").classList.remove("on"); msg("")};
 $("#launch").onclick=()=>{if(confirm("Открыть сайт для Google?\n\nПосле этого сайт начнёт появляться в поиске. Скрыть обратно можно в любой момент.")) act(async()=>commit(setHidden(SRC,false),"Пульт: сайт открыт для Google"),"Сайт открыт для Google. Изменение появится на сайте через 2–3 минуты. Ниже написано, что сделать дальше.")};
 $("#hide").onclick=()=>{if(confirm("Скрыть сайт от Google?\n\nСайт продолжит работать по ссылке, но из поиска постепенно пропадёт.")) act(async()=>commit(setHidden(SRC,true),"Пульт: сайт скрыт от Google"),"Сайт скрыт от Google. Изменение появится через 2–3 минуты.")};
@@ -397,6 +401,7 @@ window.addEventListener("beforeunload",e=>{if($("#savebar").classList.contains("
 const LIT=/"(?:[^"\\]|\\.)*"/g, LOCKRX=/USD \d|RM \d|WhatsApp \+|\+7 |[<>]/;
 const TXN={"index.html":"Главная страница","private.html":"Частный тур","shared.html":"Сборный тур"};
 let TX={}, RV0=[], RVW=[];
+const RXV=/const RVIMG=(\{[^\n]*\});/;
 function tparse(s){
   const a=s.indexOf("const T={en:{"), k=a<0?-1:s.indexOf("\n},ms:{",a), j=k<0?-1:s.indexOf("\n}};",k); if(j<0) return null;
   const lits=(from,to)=>[...s.slice(from,to).matchAll(LIT)].map(m=>({pos:from+m.index,raw:m[0]}));
@@ -414,7 +419,8 @@ function tparse(s){
 const clean=t=>t.replace(/[<>]/g,"").replace(/\s+/g," ").trim();
 function drawExtra(){
   TX={}; for(const n of FILES) TX[n]=tparse(SRC[n]);
-  const base=TX["index.html"]; RV0=base&&base.re?base.rv:[]; RVW=RV0.map(r=>({...r})); drawRv();
+  const base=TX["index.html"]; RV0=base&&base.re?base.rv:[]; let map={}; try{map=JSON.parse((RXV.exec(SRC["index.html"])||[])[1]||"{}")}catch(e){}
+  RV0.forEach(r=>r.img=map[r.w]||""); RVW=RV0.map(r=>({...r})); drawRv();
   $("#txBox").innerHTML=FILES.map(n=>{const t=TX[n]; if(!t) return `<details><summary>${TXN[n]}</summary><p class="lead">Тексты этой страницы пульт прочитать не смог: похоже, файл меняли вручную. Править их нужно в самом файле.</p></details>`;
     return `<details data-txf="${n}"><summary>${TXN[n]} · фраз: ${t.items.filter(x=>!x.lock).length}</summary><div class="colh"><span>Английский</span><span>Малайский</span></div>${t.items.filter(x=>x.en.trim()).map(x=>{const rows=Math.min(8,Math.max(1,Math.ceil(Math.max(x.en.length,x.ms.length)/34)));
       return `<div class="pair" data-find="${esc((x.en+" "+x.ms).toLowerCase())}"><textarea class="t" rows="${rows}" aria-label="Английский" ${x.lock?"readonly":`data-tx="${n}|${x.i}|en"`}>${esc(x.en)}</textarea><textarea class="t" rows="${rows}" aria-label="Малайский" ${x.lock?"readonly":`data-tx="${n}|${x.i}|ms"`}>${esc(x.ms)}</textarea>${x.lock?'<span class="lk">Закрыто: здесь цена, номер или ссылка. Меняется в своём разделе или в файле.</span>':""}</div>`}).join("")}</details>`}).join("");
@@ -424,20 +430,30 @@ function txFind(){const q=$("#txFind").value.trim().toLowerCase(); $$("#txBox .p
 $("#txFind").addEventListener("input",txFind);
 function drawRv(){
   const f=(i,k,l,big,v)=>`<label for="rv${i}${k}">${l}</label>${big?`<textarea class="t" rows="3" id="rv${i}${k}" data-rv="${i}.${k}">${esc(v)}</textarea>`:`<input class="t" id="rv${i}${k}" data-rv="${i}.${k}" value="${esc(v)}">`}`;
-  $("#rvBox").innerHTML=RVW.length?RVW.map((r,i)=>`<div class="rvc"><b>Отзыв ${i+1}</b>${f(i,"q","Слова гостя, английский",1,r.q)}${f(i,"w","Подпись, английский",0,r.w)}${f(i,"qm","Слова гостя, малайский",1,r.qm)}${f(i,"wm","Подпись, малайский",0,r.wm)}<button class="btn warn" type="button" data-rvdel="${i}">Убрать этот отзыв</button></div>`).join(""):'<p class="lead">Отзывов нет или пульт не смог их прочитать.</p>';
+  $("#rvBox").innerHTML=RVW.length?RVW.map((r,i)=>`<div class="rvc"><b>Отзыв ${i+1}</b><div class="rvph">${r.b64?`<img alt="" src="data:image/jpeg;base64,${r.b64}">`:r.img?`<img alt="" src="../img/${esc(r.img)}.jpg">`:'<span class="no"></span>'}<label class="btn"><input type="file" accept="image/*" data-rvimg="${i}">${r.img||r.b64?"Заменить фото гостя":"Добавить фото гостя"}</label></div>${f(i,"q","Слова гостя, английский",1,r.q)}${f(i,"w","Подпись, английский",0,r.w)}${f(i,"qm","Слова гостя, малайский",1,r.qm)}${f(i,"wm","Подпись, малайский",0,r.wm)}<button class="btn warn" type="button" data-rvdel="${i}">Убрать этот отзыв</button></div>`).join(""):'<p class="lead">Отзывов нет или пульт не смог их прочитать.</p>';
   $$("[data-rv]").forEach(i=>i.addEventListener("input",e=>{const [n,k]=e.target.dataset.rv.split("."); RVW[+n][k]=e.target.value; changed()}));
   $("#rvAdd").disabled=RVW.length>=4||!TX["index.html"]||!TX["index.html"].re; $("#rvAdd").textContent=RVW.length>=4?"Добавить отзыв (сначала уберите один)":"Добавить отзыв";
 }
-$("#rvAdd").onclick=()=>{if(RVW.length>=4) return; RVW.push({q:"",w:"",qm:"",wm:""}); drawRv(); changed(); const el=$("#rv"+(RVW.length-1)+"q"); if(el) el.focus()};
+$("#rvAdd").onclick=()=>{if(RVW.length>=4) return; RVW.push({q:"",w:"",qm:"",wm:"",img:""}); drawRv(); changed(); const el=$("#rv"+(RVW.length-1)+"q"); if(el) el.focus()};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-rvdel]"); if(!b) return; if(RVW.length<=1){msg("Нужен хотя бы один отзыв.","bad"); return} RVW.splice(+b.dataset.rvdel,1); drawRv(); changed()});
+async function toSquare(file){
+  const url=URL.createObjectURL(file), im=new Image(); im.src=url;
+  try{await im.decode()}catch(e){URL.revokeObjectURL(url); throw new Error("Этот файл не открылся как фото. Нужен снимок JPG, PNG или WebP.")}
+  const m=Math.min(im.naturalWidth,im.naturalHeight); if(m<150){URL.revokeObjectURL(url); throw new Error("Фото слишком маленькое. Нужно не меньше 150 точек по короткой стороне.")}
+  const c=document.createElement("canvas"); c.width=c.height=192; c.getContext("2d").drawImage(im,(im.naturalWidth-m)/2,(im.naturalHeight-m)/2,m,m,0,0,192,192); URL.revokeObjectURL(url);
+  return c.toDataURL("image/jpeg",.85).split(",")[1];
+}
+document.addEventListener("change",async e=>{const i=e.target.closest("[data-rvimg]"); if(!i||!i.files[0]) return; const n=+i.dataset.rvimg, file=i.files[0]; i.value="";
+  try{RVW[n].b64=await toSquare(file); RVW[n].img="rv-"+Date.now().toString(36); msg(""); drawRv(); changed()}catch(err){msg(err.message||String(err),"bad")}});
 function extraRead(){
   const edits=[]; let ok=true;
   $$("[data-tx]").forEach(el=>{const [n,i,l]=el.dataset.tx.split("|"), it=TX[n].items.find(x=>x.i===+i), old=it[l], val=clean(el.value), bad=!val||val.length>900;
     const dirty=val!==clean(old); el.classList.toggle("err",bad); el.classList.toggle("ch",dirty&&!bad); if(bad) ok=false; else if(dirty) edits.push({n,i:+i,l,val,oldRaw:(l==="en"?it.E:it.M).raw,key:it.key})});
-  const rv=RVW.map(r=>({q:clean(r.q),w:clean(r.w),qm:clean(r.qm),wm:clean(r.wm)}));
-  const rvDirty=JSON.stringify(rv)!==JSON.stringify(RV0.map(r=>({q:clean(r.q),w:clean(r.w),qm:clean(r.qm),wm:clean(r.wm)})));
+  const norm=r=>({q:clean(r.q),w:clean(r.w),qm:clean(r.qm),wm:clean(r.wm),img:r.img||""});
+  const rv=RVW.map(norm), rvDirty=JSON.stringify(rv)!==JSON.stringify(RV0.map(norm)), imgs={};
+  RVW.forEach(r=>{if(r.b64) imgs["img/"+r.img+".jpg"]={b64:r.b64}});
   $$("[data-rv]").forEach(el=>{const [n,k]=el.dataset.rv.split("."), v=rv[+n][k], bad=v.length<2||v.length>(k[0]==="q"?240:80); el.classList.toggle("err",bad); if(bad) ok=false});
-  return {edits,rv:rvDirty?rv:null,ok,dirty:edits.length>0||rvDirty};
+  return {edits,rv:rvDirty?rv:null,imgs,ok,dirty:edits.length>0||rvDirty};
 }
 const reEsc=t=>t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"), hEsc=t=>t.replace(/&(?!\w+;)/g,"&amp;");
 function extraApply(src,x){
@@ -446,7 +462,8 @@ function extraApply(src,x){
     if(!t) throw new Error("Не могу безопасно сохранить тексты: файл "+n+" изменился. Обновите страницу пульта. Сайт не изменён.");
     const ops=[];
     for(const e of mine){const it=t.items.find(q=>q.i===e.i), lit=it&&(e.l==="en"?it.E:it.M); if(!lit||lit.raw!==e.oldRaw) throw new Error("Не могу безопасно сохранить тексты: файл "+n+" изменился с момента открытия пульта. Обновите страницу. Сайт не изменён."); ops.push([lit.pos,lit.raw.length,JSON.stringify(e.val)])}
-    if(x.rv&&t.re){const ser=(a,b)=>"rv:["+x.rv.map(r=>"["+JSON.stringify(r[a])+","+JSON.stringify(r[b])+"]").join(",\n")+"]"; ops.push([t.re[0],t.re[1]-t.re[0],ser("q","w")],[t.rm[0],t.rm[1]-t.rm[0],ser("qm","wm")])}
+    if(x.rv&&t.re){const ser=(a,b)=>"rv:["+x.rv.map(r=>"["+JSON.stringify(r[a])+","+JSON.stringify(r[b])+"]").join(",\n")+"]"; ops.push([t.re[0],t.re[1]-t.re[0],ser("q","w")],[t.rm[0],t.rm[1]-t.rm[0],ser("qm","wm")]);
+      const mm=RXV.exec(s), map={}; x.rv.forEach(r=>{if(r.img) map[r.w]=r.img}); if(mm) ops.push([mm.index,mm[0].length,"const RVIMG="+JSON.stringify(map)+";"])}
     ops.sort((a,b)=>b[0]-a[0]); for(const [p,len,txt] of ops) s=s.slice(0,p)+txt+s.slice(p+len);
     // английский текст стоит ещё и в самой разметке страницы (для поисковиков): меняем и там
     for(const e of mine) if(e.l==="en"&&e.key){const old=JSON.parse(e.oldRaw), cut=s.indexOf("const T={en:{"); let head=s.slice(0,cut);

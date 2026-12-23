@@ -148,6 +148,7 @@ a{color:inherit}
 .rv figure{margin:0;padding:22px 0 0;border-top:3px solid var(--gold);min-width:0}
 .rv blockquote{margin:0 0 16px;font:600 clamp(19px,1.55vw,22px)/1.32 "Bricolage Grotesque",sans-serif;letter-spacing:-.01em;color:var(--navy)}
 .rv figcaption{color:var(--soft);font-size:16px}
+.rv img{display:block;width:72px;height:72px;border-radius:12px;object-fit:cover;margin-bottom:16px}
 @media(max-width:1100px){.rv{grid-auto-flow:row;grid-template-columns:1fr 1fr;gap:30px 36px}}
 @media(max-width:700px){.rv{grid-template-columns:1fr;gap:26px}}
 </style>
@@ -215,6 +216,8 @@ const RM_RATE=4.08;
 const rm=u=>"≈\u00a0RM\u00a0"+(Math.round(u*RM_RATE/10)*10).toLocaleString("en-US");
 // The two "from" prices on the first screen. Keep them equal to the lowest prices on private.html and shared.html.
 const FROM_PRIVATE=395, FROM_SEAT=49;
+// Guest photos beside the reviews: English signature -> file in img/ (without .jpg). The panel rewrites this line.
+const RVIMG={"A guest at Shymbulak, 3,200&nbsp;m":"rv-shymbulak","Adiwoso, Almaty":"rv-adiwoso","Adit, Almaty":"rv-adit","Nammon and Bew from Thailand, Kaindy Lake":"rv-nammon"};
 const T={en:{
 h1:"Muslim-friendly tours in Almaty",
 heroP:"King Wings Travel is a tour company in Almaty for guests from Malaysia. Pay 30% to book, the rest when you arrive.",
@@ -281,7 +284,7 @@ function draw(){
   Promise.resolve().then(()=>document.querySelectorAll('a[href]').forEach(a=>{const m=/^(index|private|shared)(-ms)?\.html(.*)$/.exec(a.getAttribute("href")); if(m) a.setAttribute("href",m[1]+(S.lang==="ms"?"-ms":"")+".html"+m[3])}));
   $$("[data-t]").forEach(e=>{const v=t[e.dataset.t]; if(typeof v==="string") e.innerHTML=v});
   $$(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===S.lang));
-  $("#rv").innerHTML=t.rv.map(([q,w])=>`<figure><blockquote>${q}</blockquote><figcaption>${w}</figcaption></figure>`).join("");
+  $("#rv").innerHTML=t.rv.map(([q,w],i)=>{const im=RVIMG[(T.en.rv[i]||[])[1]]; return `<figure>${im?`<img src="img/${im}.jpg" width="96" height="96" loading="lazy" alt="">`:""}<blockquote>${q}</blockquote><figcaption>${w}</figcaption></figure>`}).join("");
   $$("[data-wa]").forEach(a=>{const m=a.dataset.wa==="plan"?t.waPlan:t.waHello; a.href="https://wa.me/"+WA+"?text="+encodeURIComponent(m); a.target="_blank"; a.rel="noopener"});
 }
 $$(".lang button").forEach(b=>b.addEventListener("click",()=>{const L=b.dataset.lang; try{localStorage.setItem("kwLang",L)}catch(e){} if(L===S.lang) return; if(window.claude){S.lang=L; draw(); return} location.href=twin(L==="ms")+location.hash}));
