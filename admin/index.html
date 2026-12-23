@@ -196,7 +196,7 @@ const RX={
 };
 const unesc=s=>s.replace(/&quot;/g,'"').replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&amp;/g,"&");
 const attr=s=>s.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-const PAGES=[["index.html","Главная","kingwingstravel.com"],["private.html","Частный тур","kingwingstravel.com › private"],["shared.html","Сборный тур","kingwingstravel.com › shared"]];
+const PAGES=[["index.html","Главная страница: текст для Google","kingwingstravel.com"],["private.html","Страница частного тура: текст для Google","kingwingstravel.com › private"],["shared.html","Страница сборного тура: текст для Google","kingwingstravel.com › shared"]];
 const NOINDEX='<meta name="robots" content="noindex">\n';
 function parse(src){
   const p=RX.price.exec(src["private.html"]), d=RX.dinner.exec(src["private.html"]), s=RX.seat.exec(src["shared.html"]), dp=RX.depart.exec(src["shared.html"]), f=RX.from.exec(src["index.html"]), w=RX.wa.exec(src["index.html"]);
