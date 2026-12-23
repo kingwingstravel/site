@@ -285,17 +285,18 @@ legend{font-weight:600;margin-bottom:6px;padding:0}
 <style>
 .rwrap h2{margin-bottom:10px}
 .rwrap>p{color:var(--soft);max-width:60ch;margin-bottom:34px}
-.rv{display:grid;grid-template-columns:repeat(3,1fr);gap:0 44px}
+.rv{display:grid;grid-template-columns:repeat(4,1fr);gap:0 36px}
 .rv figure{margin:0;padding:22px 0 0;border-top:3px solid var(--gold);min-width:0}
-.rv blockquote{margin:0 0 16px;font:600 clamp(20px,1.9vw,26px)/1.3 "Bricolage Grotesque",sans-serif;letter-spacing:-.01em;color:var(--navy)}
+.rv blockquote{margin:0 0 16px;font:600 clamp(19px,1.55vw,22px)/1.32 "Bricolage Grotesque",sans-serif;letter-spacing:-.01em;color:var(--navy)}
 .rv figcaption{color:var(--soft);font-size:16px}
-@media(max-width:900px){.rv{grid-template-columns:1fr;gap:26px}}
+@media(max-width:1100px){.rv{grid-template-columns:1fr 1fr;gap:30px 36px}}
+@media(max-width:700px){.rv{grid-template-columns:1fr;gap:26px}}
 </style>
 <section class="sec" id="reviews">
   <div class="wrap rwrap">
     <h2 data-t="rH">Ulasan tetamu</h2>
-    <p data-t="rP">Diucapkan dalam video oleh tetamu dari Indonesia semasa lawatan King Wings mereka pada November 2026.</p>
-    <div class="rv" id="rv"><figure><blockquote>Selesa sekali, seronok sekali, dan sangat cantik. Orang-orangnya juga ramah.</blockquote><figcaption>Seorang tetamu di Shymbulak, 3,200&nbsp;m</figcaption></figure><figure><blockquote>Ini pengalaman pertama saya ke Kazakhstan, ke Almaty. Sangat bagus, sangat indah dan sangat berkesan kerana banyak sejarah Kazakhstan tergambar di tempat ini.</blockquote><figcaption>Adiwoso, Almaty</figcaption></figure><figure><blockquote>Pengalamannya sangat luar biasa. Saya memang suka sejarah, dan sekarang saya bukan sekadar melihatnya dalam permainan, tetapi merasai sendiri tempatnya.</blockquote><figcaption>Adit, Almaty</figcaption></figure></div>
+    <p data-t="rP">Diucapkan dalam video oleh tetamu dari Indonesia dan Thailand semasa lawatan King Wings mereka.</p>
+    <div class="rv" id="rv"><figure><blockquote>Selesa sekali, seronok sekali, dan sangat cantik. Orang-orangnya juga ramah.</blockquote><figcaption>Seorang tetamu di Shymbulak, 3,200&nbsp;m</figcaption></figure><figure><blockquote>Ini pengalaman pertama saya ke Kazakhstan, ke Almaty. Sangat bagus, sangat indah dan sangat berkesan kerana banyak sejarah Kazakhstan tergambar di tempat ini.</blockquote><figcaption>Adiwoso, Almaty</figcaption></figure><figure><blockquote>Pengalamannya sangat luar biasa. Saya memang suka sejarah, dan sekarang saya bukan sekadar melihatnya dalam permainan, tetapi merasai sendiri tempatnya.</blockquote><figcaption>Adit, Almaty</figcaption></figure><figure><blockquote>Di sini selamat dan mudah, dan semuanya sangat cantik.</blockquote><figcaption>Nammon dan Bew dari Thailand, Tasik Kaindy</figcaption></figure></div>
   </div>
 </section>
 
@@ -366,10 +367,11 @@ const DAYIMG={4:["img/park.webp","44% 50%",{en:"A family of four among snow-cove
  6:["img/kolsai.webp","50% 78%",{en:"A guest sitting above Kolsai Lake in the mountains",ms:"Seorang tetamu duduk di tepi Tasik Kolsai di pergunungan"}]};
 const T={en:{
 navPrices:"Prices",navDays:"Day by day",navFood:"Food and prayer",navQ:"Questions",navShared:"Shared tour",
-rH:"Guest reviews",rP:"Said on video by guests from Indonesia during their King Wings tours in November 2026.",
+rH:"Guest reviews",rP:"Said on video by guests from Indonesia and Thailand during their King Wings tours.",
 rv:[["So comfortable, so much fun and very beautiful. The people are friendly too.","A guest at Shymbulak, 3,200&nbsp;m"],
 ["My first time in Kazakhstan, in Almaty. Very good, very beautiful and very memorable, because so much of Kazakhstan's history is here.","Adiwoso, Almaty"],
-["An amazing experience. I love history, and now I don't just see it in games: I feel the place myself.","Adit, Almaty"]],
+["An amazing experience. I love history, and now I don't just see it in games: I feel the place myself.","Adit, Almaty"],
+["Here it is safe and easy, and everything is very beautiful.","Nammon and Bew from Thailand, Kaindy Lake"]],
 qH:"Questions before you fly",
 qa:[["Visa","Malaysian passport holders enter Kazakhstan without a visa for up to 30 days."],
 ["If you cancel","Cancel 14 days or more before arrival and we return your deposit, less bank charges. Later than that the deposit is kept, but you can move your dates once."],
@@ -425,10 +427,11 @@ waHello:"Hello King Wings Travel. I would like to ask about a private tour in Al
 waCalc:s=>`Hello King Wings Travel. Please send me an offer:\nTour: ${s.tour} days in Almaty\nGuests: ${s.pax}\nHotel: ${s.hotel}-star\nDinners in Almaty: ${s.din?"yes":"no"}\nGuide: ${s.guide?"Malay-speaking":"English-speaking"}\nPrice on your site: USD ${pp(s)} per person\nMy dates: `
 },ms:{
 navPrices:"Harga",navDays:"Hari demi hari",navFood:"Makanan dan solat",navQ:"Soalan",navShared:"Berkumpulan",
-rH:"Ulasan tetamu",rP:"Diucapkan dalam video oleh tetamu dari Indonesia semasa lawatan King Wings mereka pada November 2026.",
+rH:"Ulasan tetamu",rP:"Diucapkan dalam video oleh tetamu dari Indonesia dan Thailand semasa lawatan King Wings mereka.",
 rv:[["Selesa sekali, seronok sekali, dan sangat cantik. Orang-orangnya juga ramah.","Seorang tetamu di Shymbulak, 3,200&nbsp;m"],
 ["Ini pengalaman pertama saya ke Kazakhstan, ke Almaty. Sangat bagus, sangat indah dan sangat berkesan kerana banyak sejarah Kazakhstan tergambar di tempat ini.","Adiwoso, Almaty"],
-["Pengalamannya sangat luar biasa. Saya memang suka sejarah, dan sekarang saya bukan sekadar melihatnya dalam permainan, tetapi merasai sendiri tempatnya.","Adit, Almaty"]],
+["Pengalamannya sangat luar biasa. Saya memang suka sejarah, dan sekarang saya bukan sekadar melihatnya dalam permainan, tetapi merasai sendiri tempatnya.","Adit, Almaty"],
+["Di sini selamat dan mudah, dan semuanya sangat cantik.","Nammon dan Bew dari Thailand, Tasik Kaindy"]],
 qH:"Soalan sebelum anda terbang",
 qa:[["Visa","Pemegang pasport Malaysia boleh masuk ke Kazakhstan tanpa visa sehingga 30 hari."],
 ["Jika anda batal","Batal 14 hari atau lebih sebelum tiba dan kami pulangkan deposit anda, ditolak caj bank. Selepas itu deposit tidak dipulangkan, tetapi tarikh boleh diubah sekali."],
