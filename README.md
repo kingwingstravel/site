@@ -15,7 +15,7 @@
 
 Файлы правятся в ветке `main`. После сохранения сайт обновляется сам за 2–3 минуты (это делает робот GitHub, файл `.github/workflows/publish.yml`).
 
-Адрес сайта: https://kingwingstravel.github.io/site/ — до подключения домена kingwingstravel.com.
+Адрес сайта: https://kingwingstravel.com/ — до подключения домена kingwingstravel.com.
 
 ## Запуск
 
