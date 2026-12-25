@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="KW B2C">
 <meta name="claude:search" content="Draft home page of King Wings Travel, a tour company in Almaty, Kazakhstan, for guests from Malaysia. The visitor chooses one of three ways to travel: a private tour, a seat on a shared tour to the lakes, or their own plan sent on WhatsApp for a price. English and Bahasa Melayu, photo-led, navy and teal, with guest reviews.">
-<meta name="description" content="Almaty tours: private tours for 2 to 8 guests from USD 395, shared tours to Kolsai, Kaindy and Charyn from USD 49, or your own plan priced on WhatsApp.">
+<meta name="description" content="Almaty tours: private tours for 2 to 8 guests from USD 495, shared tours to Kolsai, Kaindy and Charyn from USD 49, or your own plan priced on WhatsApp.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://kingwingstravel.com/">
 <link rel="alternate" hreflang="en" href="https://kingwingstravel.com/">
@@ -19,7 +19,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="King Wings Travel">
 <meta property="og:title" content="Muslim-friendly Almaty tours from Malaysia | King Wings">
-<meta property="og:description" content="Almaty tours: private tours for 2 to 8 guests from USD 395, shared tours to Kolsai, Kaindy and Charyn from USD 49, or your own plan priced on WhatsApp.">
+<meta property="og:description" content="Almaty tours: private tours for 2 to 8 guests from USD 495, shared tours to Kolsai, Kaindy and Charyn from USD 49, or your own plan priced on WhatsApp.">
 <meta property="og:url" content="https://kingwingstravel.com/">
 <meta property="og:image" content="https://kingwingstravel.com/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -108,7 +108,7 @@ a{color:inherit}
     <h1 data-t="h1">Muslim-friendly tours in Almaty</h1>
     <p class="lead" data-t="heroP">King Wings Travel is a tour company in Almaty for guests from Malaysia. Pay 30% to book, the rest when you arrive.</p>
     <ul class="ways">
-      <li><a href="private.html"><h2 data-t="w1h">Private tour</h2><span class="who" data-t="w1p">4, 5 or 6 days for 2 to 8 guests: hotel, your own car and guide.</span><span class="from" data-t="w1f">from USD 395 per person</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      <li><a href="private.html"><h2 data-t="w1h">Private tour</h2><span class="who" data-t="w1p">4, 5 or 6 days for 2 to 8 guests: hotel, your own car and guide.</span><span class="from" data-t="w1f">from USD 495 per person</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
       <li><a href="shared.html"><h2 data-t="w2h">Shared tour to the lakes</h2><span class="who" data-t="w2p">A seat on a group bus to Kolsai, Kaindy and Charyn, 1 or 2 days.</span><span class="from" data-t="w2f">from USD 49 per seat</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
       <li><a href="#plan"><h2 data-t="w3h">Your own plan</h2><span class="who" data-t="w3p">Send us your itinerary and we price it.</span><span class="from" data-t="w3f">price on WhatsApp</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
     </ul>
@@ -221,7 +221,7 @@ const WA="77783138201";
 const RM_RATE=4.08;
 const rm=u=>"≈\u00a0RM\u00a0"+(Math.round(u*RM_RATE/10)*10).toLocaleString("en-US");
 // The two "from" prices on the first screen. Keep them equal to the lowest prices on private.html and shared.html.
-const FROM_PRIVATE=395, FROM_SEAT=49;
+const FROM_PRIVATE=495, FROM_SEAT=49;
 // Guest photos beside the reviews: English signature -> file in img/ (without .jpg). The panel rewrites this line.
 const RVIMG={"A guest at Shymbulak, 3,200&nbsp;m":"rv-shymbulak","Adiwoso, Almaty":"rv-adiwoso","Adit, Almaty":"rv-adit","Nammon and Bew from Thailand, Kaindy Lake":"rv-nammon"};
 const T={en:{
@@ -272,7 +272,7 @@ waHello:"Salam King Wings Travel. Saya ingin bertanya tentang lawatan di Almaty.
 waPlan:"Salam King Wings Travel. Sila kira harga untuk rancangan saya sendiri di Almaty.\nTarikh: \nBilangan tetamu: \nRancangan saya: "
 }};
 // Language: the visitor's own choice wins; otherwise Malay if the phone or browser is set to Malay; otherwise English.
-const META={en:{t:document.title,d:document.querySelector('meta[name=description]').content},ms:{t:"Lawatan mesra Muslim di Almaty dari Malaysia | King Wings",d:"Lawatan di Almaty: lawatan persendirian untuk 2 hingga 8 tetamu dari USD 395, lawatan berkumpulan ke Kolsai, Kaindy dan Charyn dari USD 49, atau rancangan anda."}};
+const META={en:{t:document.title,d:document.querySelector('meta[name=description]').content},ms:{t:"Lawatan mesra Muslim di Almaty dari Malaysia | King Wings",d:"Lawatan di Almaty: lawatan persendirian untuk 2 hingga 8 tetamu dari USD 495, lawatan berkumpulan ke Kolsai, Kaindy dan Charyn dari USD 49, atau rancangan anda."}};
 // English lives in this file. The Malay copy (same name with -ms) is built from it by tools/build-ms.mjs, so texts and prices are edited here only.
 const QS=new URLSearchParams(location.search);
 const PRE=QS.get("prerender")==="ms";
