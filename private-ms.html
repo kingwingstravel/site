@@ -106,7 +106,7 @@ a{color:inherit}
   <img src="img/hero.webp" srcset="img/hero-800.webp 800w, img/hero.webp 1600w" sizes="100vw" width="1600" height="900" alt="A family from Malaysia among snow-covered firs in the mountains above Almaty" fetchpriority="high">
   <div class="wrap"><div class="txt">
     <h1 data-t="h1">Lawatan persendirian mesra Muslim di Almaty</h1>
-    <p data-t="heroP">Untuk keluarga dan rakan 2 hingga 8 orang dari Malaysia. <b>4 hari dari USD 395 seorang</b> untuk empat orang: hotel, kereta persendirian, pemandu pelancong, tiket dan makan tengah hari.</p>
+    <p data-t="heroP">Untuk keluarga dan rakan 2 hingga 8 orang dari Malaysia. <b>4 hari dari USD 495 seorang</b> untuk empat orang: hotel, kereta persendirian, pemandu pelancong, tiket dan makan tengah hari.</p>
     <div class="cta">
       <a class="btn btn-main" href="#prices" data-t="btnPrice">Dapatkan harga saya</a>
       <a class="btn btn-line" data-wa="" href="https://wa.me/77783138201?text=Salam%20King%20Wings%20Travel.%20Saya%20ingin%20bertanya%20tentang%20lawatan%20persendirian%20di%20Almaty." data-t="btnWa" target="_blank" rel="noopener">Tanya di WhatsApp</a>
@@ -186,9 +186,9 @@ legend{font-weight:600;margin-bottom:6px;padding:0}
         </div>
       </fieldset>
       <div class="sum" aria-live="polite">
-        <div><div class="big" id="pp">USD 565</div><small id="perP">≈&nbsp;RM&nbsp;2,310 · seorang, bilik twin</small></div>
-        <div class="tot"><span data-t="totL">Jumlah untuk kumpulan anda</span><b id="tot">USD 2,260 · ≈&nbsp;RM&nbsp;9,220</b></div>
-        <a class="btn btn-main" data-wa="calc" href="https://wa.me/77783138201?text=Salam%20King%20Wings%20Travel.%20Sila%20hantar%20tawaran%3A%0ALawatan%3A%205%20hari%20di%20Almaty%0ATetamu%3A%204%0AHotel%3A%203%20bintang%0AMakan%20malam%20di%20Almaty%3A%20tidak%0APemandu%20pelancong%3A%20berbahasa%20Inggeris%0AHarga%20di%20laman%20anda%3A%20USD%20565%20seorang%0ATarikh%20saya%3A%20" data-t="btnSend" target="_blank" rel="noopener">Hantar permintaan di WhatsApp</a>
+        <div><div class="big" id="pp">USD 710</div><small id="perP">≈&nbsp;RM&nbsp;2,900 · seorang, bilik twin</small></div>
+        <div class="tot"><span data-t="totL">Jumlah untuk kumpulan anda</span><b id="tot">USD 2,840 · ≈&nbsp;RM&nbsp;11,590</b></div>
+        <a class="btn btn-main" data-wa="calc" href="https://wa.me/77783138201?text=Salam%20King%20Wings%20Travel.%20Sila%20hantar%20tawaran%3A%0ALawatan%3A%205%20hari%20di%20Almaty%0ATetamu%3A%204%0AHotel%3A%203%20bintang%0AMakan%20malam%20di%20Almaty%3A%20tidak%0APemandu%20pelancong%3A%20berbahasa%20Inggeris%0AHarga%20di%20laman%20anda%3A%20USD%20710%20seorang%0ATarikh%20saya%3A%20" data-t="btnSend" target="_blank" rel="noopener">Hantar permintaan di WhatsApp</a>
       </div>
       <p class="note" data-t="pNote">Pakej darat sahaja, tanpa tiket penerbangan. 3, 5 atau 7 tetamu: tanya kami. Kanak-kanak 2–5 tahun tanpa katil 50%, 6–11 tahun dengan katil 75%.</p>
     </div>
@@ -359,8 +359,9 @@ const rm=u=>"≈\u00a0RM\u00a0"+(Math.round(u*RM_RATE/10)*10).toLocaleString("en
 // Hotel names shown under the hotel choice.
 const HOTEL={3:"Mildom Premium",4:"Renion City Hotel"};
 // Prices in USD per person. Order of guests: 2, 4, 6, 8. Change the numbers here only.
-const PRICE={3:{4:[530,395,385,350],5:[790,565,550,490],6:[905,645,630,565]},
-             4:{4:[595,460,450,415],5:[855,630,615,555],6:[990,730,720,650]}};
+const PRICE_SET={pct:25,base:{3:{4:[530,395,385,350],5:[790,565,550,490],6:[905,645,630,565]},4:{4:[595,460,450,415],5:[855,630,615,555],6:[990,730,720,650]}}}; // written by the panel: prices before the percent; the site itself reads only PRICE below
+const PRICE={3:{4:[665,495,485,440],5:[990,710,690,615],6:[1135,810,790,710]},
+             4:{4:[745,575,565,520],5:[1070,790,770,695],6:[1240,915,900,815]}};
 const DINNER={4:60,5:60,6:80}, DIN_N={4:3,5:3,6:4};
 // Photo beside the programme, one per tour length: file, position inside the frame, alt text.
 const DAYIMG={4:["img/park.webp","44% 50%",{en:"A family of four among snow-covered firs in an Almaty park",ms:"Keluarga berempat di antara pokok fir bersalji di taman Almaty"}],
@@ -386,7 +387,7 @@ qa:[["Visa","Malaysian passport holders enter Kazakhstan without a visa for up t
 ["Children","Families with small children travel with us often. The car is private and the day moves at your pace."],
 ["Not in the price","International flights, travel insurance, tips and personal expenses."]],
 h1:"Private Muslim-friendly tours in Almaty",
-heroP:"For families and friends of 2 to 8 flying in from Malaysia. <b>4 days from USD 395 per person</b> for a party of four: hotel, private car, guide, tickets and lunches.",
+heroP:"For families and friends of 2 to 8 flying in from Malaysia. <b>4 days from USD 495 per person</b> for a party of four: hotel, private car, guide, tickets and lunches.",
 btnPrice:"Get my price",btnWa:"Ask on WhatsApp",btnSend:"Send request on WhatsApp",
 pH:"Prices per person",fTour:"Tour",fPax:"Guests",fHotel:"Hotel",fDin:"Dinners in Almaty",
 t4:"4 days",t5:"5 days",t6:"6 days",h3:"3-star",h4:"4-star",d0:"On my own",
@@ -446,7 +447,7 @@ qa:[["Visa","Pemegang pasport Malaysia boleh masuk ke Kazakhstan tanpa visa sehi
 ["Kanak-kanak","Keluarga dengan anak kecil sering melancong bersama kami. Kereta adalah persendirian dan jadual harian mengikut rentak anda."],
 ["Tidak termasuk dalam harga","Penerbangan antarabangsa, insurans perjalanan, tip dan perbelanjaan peribadi."]],
 h1:"Lawatan persendirian mesra Muslim di Almaty",
-heroP:"Untuk keluarga dan rakan 2 hingga 8 orang dari Malaysia. <b>4 hari dari USD 395 seorang</b> untuk empat orang: hotel, kereta persendirian, pemandu pelancong, tiket dan makan tengah hari.",
+heroP:"Untuk keluarga dan rakan 2 hingga 8 orang dari Malaysia. <b>4 hari dari USD 495 seorang</b> untuk empat orang: hotel, kereta persendirian, pemandu pelancong, tiket dan makan tengah hari.",
 btnPrice:"Dapatkan harga saya",btnWa:"Tanya di WhatsApp",btnSend:"Hantar permintaan di WhatsApp",
 pH:"Harga seorang",fTour:"Lawatan",fPax:"Bilangan tetamu",fHotel:"Hotel",fDin:"Makan malam di Almaty",
 t4:"4 hari",t5:"5 hari",t6:"6 hari",h3:"3 bintang",h4:"4 bintang",d0:"Urus sendiri",

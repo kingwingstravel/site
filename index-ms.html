@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="KW B2C">
 <meta name="claude:search" content="Draft home page of King Wings Travel, a tour company in Almaty, Kazakhstan, for guests from Malaysia. The visitor chooses one of three ways to travel: a private tour, a seat on a shared tour to the lakes, or their own plan sent on WhatsApp for a price. English and Bahasa Melayu, photo-led, navy and teal, with guest reviews.">
-<meta name="description" content="Lawatan di Almaty: lawatan persendirian untuk 2 hingga 8 tetamu dari USD 395, lawatan berkumpulan ke Kolsai, Kaindy dan Charyn dari USD 49, atau rancangan anda.">
+<meta name="description" content="Lawatan di Almaty: lawatan persendirian untuk 2 hingga 8 tetamu dari USD 495, lawatan berkumpulan ke Kolsai, Kaindy dan Charyn dari USD 49, atau rancangan anda.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://kingwingstravel.com/index-ms.html">
 <link rel="alternate" hreflang="en" href="https://kingwingstravel.com/">
@@ -18,7 +18,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="King Wings Travel">
 <meta property="og:title" content="Lawatan mesra Muslim di Almaty dari Malaysia | King Wings">
-<meta property="og:description" content="Lawatan di Almaty: lawatan persendirian untuk 2 hingga 8 tetamu dari USD 395, lawatan berkumpulan ke Kolsai, Kaindy dan Charyn dari USD 49, atau rancangan anda.">
+<meta property="og:description" content="Lawatan di Almaty: lawatan persendirian untuk 2 hingga 8 tetamu dari USD 495, lawatan berkumpulan ke Kolsai, Kaindy dan Charyn dari USD 49, atau rancangan anda.">
 <meta property="og:url" content="https://kingwingstravel.com/index-ms.html">
 <meta property="og:image" content="https://kingwingstravel.com/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -107,7 +107,7 @@ a{color:inherit}
     <h1 data-t="h1">Lawatan mesra Muslim di Almaty</h1>
     <p class="lead" data-t="heroP">King Wings Travel ialah syarikat pelancongan di Almaty untuk tetamu dari Malaysia. Bayar 30% untuk tempah, bakinya semasa tiba.</p>
     <ul class="ways">
-      <li><a href="private-ms.html"><h2 data-t="w1h">Lawatan persendirian</h2><span class="who" data-t="w1p">4, 5 atau 6 hari untuk 2 hingga 8 tetamu: hotel, kereta dan pemandu pelancong sendiri.</span><span class="from" data-t="w1f">dari USD 395 seorang · ≈&nbsp;RM&nbsp;1,610</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></li>
+      <li><a href="private-ms.html"><h2 data-t="w1h">Lawatan persendirian</h2><span class="who" data-t="w1p">4, 5 atau 6 hari untuk 2 hingga 8 tetamu: hotel, kereta dan pemandu pelancong sendiri.</span><span class="from" data-t="w1f">dari USD 495 seorang · ≈&nbsp;RM&nbsp;2,020</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></li>
       <li><a href="shared-ms.html"><h2 data-t="w2h">Lawatan berkumpulan ke tasik</h2><span class="who" data-t="w2p">Satu tempat duduk dalam bas pelancong ke Kolsai, Kaindy dan Charyn, 1 atau 2 hari.</span><span class="from" data-t="w2f">dari USD 49 setiap tempat duduk · ≈&nbsp;RM&nbsp;200</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></li>
       <li><a href="#plan"><h2 data-t="w3h">Rancangan anda sendiri</h2><span class="who" data-t="w3p">Hantar jadual perjalanan anda dan kami kira harganya.</span><span class="from" data-t="w3f">harga di WhatsApp</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></li>
     </ul>
@@ -220,7 +220,7 @@ const WA="77783138201";
 const RM_RATE=4.08;
 const rm=u=>"≈\u00a0RM\u00a0"+(Math.round(u*RM_RATE/10)*10).toLocaleString("en-US");
 // The two "from" prices on the first screen. Keep them equal to the lowest prices on private.html and shared.html.
-const FROM_PRIVATE=395, FROM_SEAT=49;
+const FROM_PRIVATE=495, FROM_SEAT=49;
 // Guest photos beside the reviews: English signature -> file in img/ (without .jpg). The panel rewrites this line.
 const RVIMG={"A guest at Shymbulak, 3,200&nbsp;m":"rv-shymbulak","Adiwoso, Almaty":"rv-adiwoso","Adit, Almaty":"rv-adit","Nammon and Bew from Thailand, Kaindy Lake":"rv-nammon"};
 const T={en:{
@@ -271,7 +271,7 @@ waHello:"Salam King Wings Travel. Saya ingin bertanya tentang lawatan di Almaty.
 waPlan:"Salam King Wings Travel. Sila kira harga untuk rancangan saya sendiri di Almaty.\nTarikh: \nBilangan tetamu: \nRancangan saya: "
 }};
 // Language: the visitor's own choice wins; otherwise Malay if the phone or browser is set to Malay; otherwise English.
-const META={en:{t:document.title,d:document.querySelector('meta[name=description]').content},ms:{t:"Lawatan mesra Muslim di Almaty dari Malaysia | King Wings",d:"Lawatan di Almaty: lawatan persendirian untuk 2 hingga 8 tetamu dari USD 395, lawatan berkumpulan ke Kolsai, Kaindy dan Charyn dari USD 49, atau rancangan anda."}};
+const META={en:{t:document.title,d:document.querySelector('meta[name=description]').content},ms:{t:"Lawatan mesra Muslim di Almaty dari Malaysia | King Wings",d:"Lawatan di Almaty: lawatan persendirian untuk 2 hingga 8 tetamu dari USD 495, lawatan berkumpulan ke Kolsai, Kaindy dan Charyn dari USD 49, atau rancangan anda."}};
 // English lives in this file. The Malay copy (same name with -ms) is built from it by tools/build-ms.mjs, so texts and prices are edited here only.
 const QS=new URLSearchParams(location.search);
 const PRE=QS.get("prerender")==="ms";
