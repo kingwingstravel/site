@@ -1,0 +1,24 @@
+{
+ "season": "winter",
+ "date": "2027-01-02",
+ "checked": "2027-01-02T01:19:54.128Z",
+ "applied": [],
+ "usual": [
+  "h-family",
+  "h-road",
+  "h-guest",
+  "og",
+  "hero",
+  "lift",
+  "park",
+  "charyn",
+  "kolsai",
+  "arrive",
+  "family",
+  "s-hero",
+  "s-charyn",
+  "s-horse",
+  "s-group"
+ ],
+ "failed": []
+}
